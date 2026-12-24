@@ -1,0 +1,22 @@
+# Local environments and tool caches
+.venv*/
+**/__pycache__/
+*.pyc
+tmp/
+node_modules/
+
+# Large binary/model assets
+*.blend
+*.blend1
+*.vdb
+*.onnx
+*.onnx_data
+*.safetensors
+
+# Local-only source/intermediate trees
+01_analysis/
+04_blender/
+02_processed/
+03_diffusion/
+sucai/
+05_render/
