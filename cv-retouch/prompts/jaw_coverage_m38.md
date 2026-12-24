@@ -1,0 +1,3 @@
+# M3.8 | Measure continuous jaw coverage
+
+Use the same frozen M3.7 images, reference traces and selections. Separate selection, semantic, fine-edge and geometric limits on actual motion before changing any algorithm. Compare a minimal deterministic intervention only where evidence supports it. Preserve all existing safeguards, reject ambiguous boundaries and report discontinuities, clipped channels, texture shifts and failures. Keep all previous versions replayable. Do not introduce new models, UI or generated pixels. Document the reproducible experiment in Chinese and leave aesthetic review pending.

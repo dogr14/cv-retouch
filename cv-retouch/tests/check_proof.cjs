@@ -1,0 +1,55 @@
+const {chromium}=require('playwright-core');
+const assert=require('node:assert/strict');
+
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1280,height:850}});
+  page.setDefaultTimeout(15000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('response',async r=>{if(r.status()>=400)console.log(r.url(),await r.text());});
+  await page.route('**/api/agent-links',r=>r.fulfill({json:{}}));
+  await page.goto(process.argv[2]);
+  await page.waitForFunction(()=>assets&&!busy&&!refining);
+  await page.locator('#export').click();
+  const panel=page.locator('#content'),pane=page.getByRole('region',{name:'导出前打样'});
+  await panel.getByLabel('成片预设').selectOption('归档 TIFF');
+  await panel.getByLabel('成片位深').selectOption('16 位');
+  await panel.getByLabel('工作色域').selectOption('Display P3');
+  await panel.getByLabel('输出 ICC').selectOption('sRGB');
+  await panel.getByLabel('打样显示色域').selectOption('Display P3');
+  await panel.getByRole('button',{name:'预览成片'}).click();
+  await pane.waitFor();
+  const show=pane.getByRole('button',{name:/输出偏差/});
+  assert(await show.isEnabled());
+  assert(await pane.getByRole('button',{name:/显示偏差/}).isDisabled());
+  await show.click();
+  await page.waitForFunction(()=>document.querySelector('.proofMask')?.naturalWidth>0);
+  assert.equal(await pane.getByRole('img').count(),3);
+  assert.equal(await show.getAttribute('aria-pressed'),'true');
+  if(process.env.PROOF_SCREENSHOT)await page.screenshot({path:process.env.PROOF_SCREENSHOT});
+  await pane.getByRole('button',{name:'不标记'}).click();
+  assert.equal(await pane.getByRole('img').count(),2);
+  const onDiscard=()=>page.waitForResponse(r=>r.url().endsWith('/pipeline')&&r.request().postDataJSON().action==='discard_proof');
+  const invalidated=onDiscard();
+  await panel.getByLabel('输出 ICC').selectOption('Display P3');
+  assert((await (await invalidated).json()).discarded);
+  assert(await pane.isHidden());
+  assert.equal(await panel.locator('.proofFrame img').count(),0);
+  assert(await panel.getByText(/设置已更改/).isVisible());
+  await panel.getByLabel('打样显示色域').selectOption('sRGB');
+  await panel.getByRole('button',{name:'预览成片'}).click();
+  await pane.waitFor();
+  assert(await show.isDisabled());
+  const display=pane.getByRole('button',{name:/显示偏差/});
+  await display.click();
+  assert(await pane.getByRole('img',{name:'ICC 往返偏差标记'}).isVisible());
+  const closed=onDiscard();
+  await page.locator('#close').click();
+  assert((await (await closed).json()).discarded);
+  assert.equal(await page.locator('.proofFrame img').count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('Edge: output and display masks, profile changes, read-only proof OK');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

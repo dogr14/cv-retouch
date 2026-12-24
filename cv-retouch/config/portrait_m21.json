@@ -1,0 +1,5 @@
+[
+  {"op":"levels","gamma":1.04},
+  {"op":"curves","points":[[0,0],[64,62],[160,164],[255,255]]},
+  {"op":"high_pass","radius":1.6,"blend":"soft_light","opacity":0.3}
+]

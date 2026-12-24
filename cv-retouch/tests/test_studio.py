@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"src"/"scripts"))
 from retouch import DEFAULT, metadata, np, cv2
 from PIL import Image
 from inference_cache import InferenceCache
@@ -54,7 +54,7 @@ class Studio(unittest.TestCase):
             settings.write_text(json.dumps({"preset":"neutral","frequency":{"face":{"high":.3,"low":.4}}}))
 
             def run(path,output,*extra,ok=True):
-                cmd = [sys.executable,str(ROOT/"scripts/studio.py"),"--input",str(src),
+                cmd = [sys.executable,str(ROOT/"src/scripts/studio.py"),"--input",str(src),
                        "--recipe",str(path),"--out",str(base/output),*map(str,extra)]
                 result = subprocess.run(cmd,capture_output=True)
                 self.assertEqual(result.returncode==0,ok,result.stdout+result.stderr)

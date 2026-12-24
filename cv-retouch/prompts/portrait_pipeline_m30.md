@@ -1,0 +1,7 @@
+# M3.0 | Mixed portrait operations in the background timeline
+
+Let an external agent submit one declarative portrait plan through the existing project-scoped CLI or notebook queue. Keep the workspace a viewer. Execute no imported Python or arbitrary files. Do not change historical recipes, commit draft layers, write new selections, or export a finished image while reviewing.
+
+Reuse the project's native implementations for frequency separation, smoothing, local sculpting, bounded liquify, explicit spot healing and cloning, tonal edits, filters and color layers. Resolve semantic regions, saved selections and smart regions within the pinned project. Intersect per-step scope with the parent scope and apply protection cumulatively. Respect unchanged alpha, immutable original pixels outside scope, and the existing GPU-only model inference policy. Reject missing repair masks and invalid parameters instead of guessing.
+
+Give each step its own native before/after evidence. Add a final baseline-to-result comparison. Reconstruct prefixes for independent execution and use a single sequential native working frame for an uninterrupted run. Never use a JPEG or a preview crop as input. Preserve cache dependencies, cancellation, version checks and prior color notebooks. Provide a conservative runnable example, a machine-readable operation catalog, CLI instructions and tests using disposable projects. Report verified limits honestly.

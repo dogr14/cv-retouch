@@ -1,0 +1,11 @@
+# Agent inspection of portrait compositions and drafts
+
+Use the [project and draft protocol](color_runtime_m25.md) and the [color tool guide](color_runtime_m26.md). Inspect before proposing edits. Use the exact project, photo ID, revision and confirmed recipe throughout.
+
+1. Call `color analyze --revision N` with the normal project and photo arguments. If the user has selected a region, pass a scope-only JSON file via `--plan`. Preserve all additional protection references. For an owned color candidate use `color analyze-draft --revision N --draft D --owner O`. This inherits its exact evaluated scope. Keep the owner private.
+2. Read the response version, reference, scope, exclusions, crop coordinates and sample counts. Current-composition texture uses the aligned source. Candidate texture uses the confirmed composition. Do not compare ratios with different denominators. Never infer zero from null or an insufficient status. Compare whole-image and local statistics only within matching scopes.
+3. Inspect the paired PNG crops and the overall composition from the same authorized workflow. Gray fill suppresses out-of-scope pixels in the analysis crops. Check suspected areas against original lighting, makeup, painted marks, lashes, hair, accessories and intended identity. A dark-point count counts pixels, not blemishes. Hue distance is not a measure of harmony. An under-eye luma gap is not a diagnosis. Consider the user's visual goal before making any recommendation.
+4. Treat suggestions as a prioritized review list. Follow the metric link and check the stop condition. Do not apply an edit solely because a threshold was crossed. Drop unsupported findings, and report no change when appropriate. If the selection lacks necessary evidence, do not silently expand it.
+5. For a justified edit, preview the smallest compatible plan. Compare the draft digest against preview, read the clipping and protection gates, and inspect relevant native crops. Only accept and export when authorized. Never recommend removing an identity feature without explicit instruction.
+
+For the user, summarize the most relevant observations in their language. Separate observed differences from possible causes. State whether the project was changed.

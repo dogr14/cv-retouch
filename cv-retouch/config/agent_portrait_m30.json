@@ -1,0 +1,14 @@
+{
+  "pipeline": "portrait/1",
+  "scope": {"whole": true},
+  "protect": ["background", "clothes", "accessories"],
+  "limits": {"max_new_clipped": 0},
+  "steps": [
+    {"op": "frequency", "scope": {"region": "face_skin"}, "low": 0.32, "high": 0.08, "prevent_clipping": true},
+    {"op": "local", "scope": {"region": "face_skin"}, "sculpt": 14, "prevent_clipping": true},
+    {"op": "color", "scope": {"region": "hair"}, "prevent_clipping": true, "steps": [
+      {"op": "curves", "channel": "b", "points": [[0,0],[96,99],[192,194],[255,255]]}
+    ]},
+    {"op": "unsharp", "scope": {"region": "hair"}, "radius": 1.2, "amount": 0.3, "threshold": 3, "opacity": 0.5, "prevent_clipping": true}
+  ]
+}

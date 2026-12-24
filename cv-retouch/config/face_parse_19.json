@@ -1,0 +1,8 @@
+{
+  "name": "BiSeNet ResNet18 v2, 19 classes",
+  "source": "https://github.com/yakhyo/face-parsing/releases/download/weights/resnet18_v2.onnx",
+  "upstream": "https://github.com/yakhyo/face-parsing",
+  "sha256": "e2be78c67f667d59d2ab4a21071b00954824c4c3b329dd92593afd319dd70a16",
+  "local_file": "research-face-resnet18-v2.onnx",
+  "usage": "Optional non-commercial research evaluation only. CelebAMask-HQ training data restrictions. Weights not bundled."
+}

@@ -1,0 +1,3 @@
+# M4.1 | Bound intermediate storage
+
+Trace the actual lifetime of CV outputs in the existing photo workspace. Keep recorded Notebook evidence, user edits, frozen inputs, exports and trash intact. Bound native checkpoints by photo and by memory. Use a configurable disk budget, idle expiry and least-recently-used eviction for reproducible previews only. Verify ownership and reproducibility before removal. Rebuild on demand without overwriting unexpected files. Provide scoped usage and explicit cleanup in the existing workbench and Agent client. Test with disposable workspaces and compare bytes before and after rebuilding. Document what consumes storage outside these limits.

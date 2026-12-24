@@ -1,0 +1,14 @@
+{
+  "name": "MediaPipe Face Landmarker, landmarks network only",
+  "source": "https://huggingface.co/senty-au/face_landmarks_detector-ONNX",
+  "revision": "337d58218b5b1cc597ca3c67360880b920f6ce7b",
+  "path": "onnx/model.onnx",
+  "local_file": "face-landmarks-478.onnx",
+  "sha256": "7d6e82dee82a1dca5fbddb282b3cc74571833a530de317fc22ae325c3358beeb",
+  "opset": 17,
+  "origin": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+  "origin_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "license": "Apache-2.0",
+  "copyright": "Google LLC",
+  "usage": "optional evaluation and face_slim/2 selected jaw junction"
+}

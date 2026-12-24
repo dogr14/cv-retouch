@@ -1,0 +1,3 @@
+# M1.7.2 — Local portrait part selection
+
+Build a single-photo mask workflow using the verified local models. Combine facial landmarks, whole-body keypoints, frozen semantic classes and SAM 2.1 prompts. Keep model outputs as editable drafts. Test lips, hand and exposed limbs on actual photographs. Allow positive and negative clicks and reversible brush corrections. Reject unreliable automatic proposals, preserve alpha and honor protected areas. Share the same mask generation path between the browser and the local agent. Store selected weights only on explicit save and retain existing frozen recipes and notebooks. Never upload images, download unverified weights or run a generative model. Report observed failures and distinguish geometric masks from learned segmentation.

@@ -1,0 +1,5 @@
+# M3.5 | Verify the visible jaw boundary
+
+Continue the existing non-generative natural slimming experiment. Reproduce the M3.4 selected-jaw result first. Compare the frozen 68-point RTMPose contour with a pinned MediaPipe 478-landmark ONNX candidate on the same photos, using the existing verified GPU-only DirectML path. Keep the baseline, semantic segmentation, selections and measurements fixed. Record the weight origin, version, SHA-256, license, latency, memory and failures. Compare distances to the visible line independently of the deformation anchors. Do not interpret a face-presence score as visibility or switch the default model.
+
+If justified, improve alignment only inside an explicitly selected face/neck skin junction. Separate localization from deterministic resampling. Do not move protected hair, jewelry, fingers, makeup, collars, background or alpha. Reject ambiguous evidence, side views, folds and unsafe sampling. Preserve the earlier recipe and exact offline replay. Test on real images, including negative cases. Save a focused comparison, all failures, reproducible checks and Chinese notes. Human aesthetic acceptance is pending (待确认).

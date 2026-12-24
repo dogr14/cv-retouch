@@ -1,0 +1,7 @@
+# M2.0 — Agent-first, mask-only portrait editing
+
+Replace manual retouching controls with one mask inspector. Start in selection mode. Retain brush geometry, opacity, erase, smart segmentation, protection, selection persistence, zoom and comparison. Remove face/body panels, global and local parameter sliders, manual JSON editing and numeric tuning from the UI. Keep CV scripts, presets and recipes readable. Keep computational controls available to the local Agent through existing scoped APIs and CLI.
+
+Make the single canvas the review surface. A user selects a region, hands it to the Agent, describes an outcome, reviews the preview and commits or cancels. Preserve the distinction between a local command parser and external Agent control. Model accepted edits as ordered nondestructive steps. Support toggling, repeated edits on a region, undo, redo, version recovery, and export of the visible composition. Persist revisions in the current project's store and bind them to the photo and frozen recipe. Preserve originals, previous outputs, selections and existing drafts. Guard against stale writes and mixed baselines. Expose replayable metadata for Agent inspection without exposing host paths or executing arbitrary scripts.
+
+Verify the flow using disposable projects and a real browser. Exercise the CLI, mask editing, reload, history and export, and check that no manual retouch controls remain. Document scope and limitations in Chinese.

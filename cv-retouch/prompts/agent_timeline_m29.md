@@ -1,0 +1,9 @@
+# M2.9 | A background execution service and a read-only review workspace
+
+Build a local portrait review timeline. The external agent supplies a typed CV plan. The service owns execution, scheduling, per-step evidence, dependency tracking, and history. The browser displays progress, comparisons and collapsed source. Do not add a Python kernel, a browser-side photo pipeline, or manual grading controls.
+
+- Reuse the existing confirmed composition, color guards, bounded comparison and CV notebook interpreter. Respect project boundaries, photo ID, frozen source and recipe, masks, selections, revision and engine identity. Never execute source text from a displayed file. No automated commit or export.
+- Let the agent submit a plan headlessly. Queue and serialize work, support status, cooperative cancellation, and recovery after browser reload. Show only genuine completion states. Reject stale requests and avoid publishing stale or cancelled results.
+- Compile dependency-aware steps from the plan. Reuse exact matching prior results, invalidate dependent steps after a change, and support explicit reruns. Store immutable run evidence, produce a downloadable notebook and allow side-by-side comparison of matching steps across runs. Keep large images out of progress polling.
+- Use one service for CLI and web. Keep the original historical documents read-only. Render JSON and Python as highlighted text, with no script execution or dynamic HTML. Preserve photo editing state. Make the active task discoverable even if it was initiated outside the browser.
+- Test isolation, cache invalidation, replays, interruption, cancellation, stale versions, malformed inputs, browser reconnection, and unchanged project state. Measure real runs in a disposable project. Document the supported scope and remaining limits in Chinese.

@@ -1,0 +1,25 @@
+{
+  "version": "face_slim/1",
+  "op": "face_slim",
+  "sides": "subject (left = image right on an unmirrored frontal view)",
+  "parameters": {
+    "face_width": {"unit":"% of face span","range":[-3,3],"step":0.25,"identity":0,"positive":"widen the upper cheeks"},
+    "jaw_width": {"unit":"% of face span","range":[-3,3],"step":0.25,"identity":0,"positive":"widen the lower jaw"},
+    "cheekbone_height": {"unit":"% of face span","range":[-1.5,1.5],"step":0.25,"identity":0,"positive":"raise the lateral cheek"},
+    "chin_length": {"unit":"% of face span","range":[-1.5,1.5],"step":0.25,"identity":0,"positive":"lengthen the chin"},
+    "left": {"unit":"% of paired displacement","range":[0,100],"step":1,"identity":100,"positive":"increase subject-left contribution"},
+    "right": {"unit":"% of paired displacement","range":[0,100],"step":1,"identity":100,"positive":"increase subject-right contribution"}
+  },
+  "boundary": {
+    "default":"omit for inner contour",
+    "selected_jaw":"Only jaw_width, left and right. Requires a saved small selection across an unobstructed face/neck junction. Moves contour points 6 and/or 10."
+  },
+  "brush": {
+    "kinds":["push","freeze"],
+    "limits":{"strokes":16,"total_points":64,"max_push_path_after_strength_percent_of_radius":15},
+    "path":"normalized x,y in the oriented original; freeze accepts one point",
+    "radius":{"unit":"% of face span","range":[4,28],"step":0.5,"positive":"larger brush"},
+    "strength":{"unit":"%","range":[0,100],"step":1,"identity":0,"positive":"follow path or increase protection"},
+    "feather":{"unit":"% of radius","range":[25,100],"step":1,"positive":"wider falloff"}
+  }
+}

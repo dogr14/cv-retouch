@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "format": "tiff",
+  "bit_depth": 16,
+  "color": {"profile": "sRGB", "intent": "relative", "bpc": true},
+  "options": {"compression": "lzw"},
+  "metadata": {"exif": "camera", "gps": false, "xmp": false, "iptc": false}
+}

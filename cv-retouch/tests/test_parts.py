@@ -7,7 +7,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
 import retouch_core as core
 from retouch_core import np, process, validate
 from retouch import DEFAULT

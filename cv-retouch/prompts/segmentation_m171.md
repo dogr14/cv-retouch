@@ -1,0 +1,3 @@
+# M1.7.1 — Portrait segmentation refinement
+
+Review upstream portrait parsing and matting projects, model terms and Windows GPU deployment. Trace the current DirectML and frozen-mask pipeline. Preserve the six class scores until after upsampling. Use image-guided boundary refinement, a soft inner transition and source transparency, retaining facial feature exclusions. Evaluate a second head pass for small faces. Keep all neural inference on verified hardware. Never replace the source or historical recipes. Provide an opt-in revision for existing photos. Measure boundary alignment, inspect crops and disclose what cannot be validated without manual masks.

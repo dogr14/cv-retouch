@@ -1,0 +1,9 @@
+{
+  "scope": {"region": "hair"},
+  "protect": ["face_skin", "body_skin", "clothes"],
+  "limits": {"max_skin_changed": 0},
+  "steps": [
+    {"op": "curves", "channel": "b", "points": [[0,0],[80,82],[190,194],[255,255]], "opacity": 0.7},
+    {"op": "hsl", "center": 48, "width": 15, "falloff": 20, "saturation": -4, "opacity": 0.6}
+  ]
+}

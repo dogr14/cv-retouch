@@ -1,0 +1,3 @@
+# M4.2 | Portable single-photo projects
+
+Implement explicit .cvproj export and import in the existing workspace, browser and Agent CLI. Include the original once, both associated processing variants, frozen maps and recipes, editable revisions, masks, selections and saved Notebook runs with verified output evidence. Exclude regenerable previews, unrelated photos, global preferences and published deliverables. Rebuild previews from the frozen files. Use a versioned format, strict filename and size limits, checksums, isolated staging, rollback and conflict rejection. Never execute imported notebooks or accept database files or arbitrary destination paths. Verify isolated migration, restart, edit, undo, redo, replay, trash and recovery. Write Chinese usage notes.

@@ -1,0 +1,70 @@
+{
+  "schema": "changzhao.target/0.1",
+  "id": "clear-natural-demo",
+  "revision": 1,
+  "status": "uncalibrated_example",
+  "label": "清透自然 · 保留肤质",
+  "intent": "脸部稍亮，肤色不明显变黄或变蓝。减轻面颊明暗不均，保留皮肤纹理与妆面。只在必要时协调手部亮度，保留现场光比。",
+  "references": [],
+  "base": "normalized_original",
+  "fixed": {
+    "preset": "clear"
+  },
+  "defaults": "all_other_effects_off",
+  "regions": {
+    "required": ["face"],
+    "optional": ["left_hand", "right_hand"],
+    "protect_from_local": ["brows", "eyes", "nostrils", "lips", "hair", "accessories"],
+    "geometry": "locked",
+    "alpha": "unchanged"
+  },
+  "steps": ["brief", "masks", "tone", "skin", "balance", "review", "finish"],
+  "search": {
+    "strategy": "bounded_coordinate",
+    "builder": "suggest_or_explicit_patch",
+    "seed": 42,
+    "max_unique": 24,
+    "limit_seconds": 180,
+    "top_k": 3,
+    "min_gain": 0.02,
+    "patience_rounds": 2,
+    "allocation": {
+      "baseline": 1,
+      "tone": 8,
+      "skin": 8,
+      "balance": 4,
+      "review": 3
+    },
+    "native_finalists": 3,
+    "parameters": {
+      "color.ev": {"stage": "tone", "min": -0.2, "max": 0.4, "step": 0.05, "start": 0, "unit": "EV"},
+      "color.warmth": {"stage": "tone", "min": -6, "max": 6, "step": 2, "start": 0, "unit": "slider"},
+      "strength": {"stage": "tone", "min": 0, "max": 1, "step": 0.1, "start": 0.7, "unit": "mix"},
+      "frequency.face.low": {"stage": "skin", "min": 0, "max": 0.7, "step": 0.05, "start": 0.4, "unit": "mix"},
+      "frequency.face.high": {"stage": "skin", "min": 0, "max": 0.3, "step": 0.03, "start": 0.12, "unit": "attenuation"},
+      "edits.left_hand.color.ev": {"stage": "balance", "min": -0.15, "max": 0.25, "step": 0.05, "start": 0, "unit": "EV", "requires": "left_hand"},
+      "edits.right_hand.color.ev": {"stage": "balance", "min": -0.15, "max": 0.25, "step": 0.05, "start": 0, "unit": "EV", "requires": "right_hand"}
+    }
+  },
+  "metrics_version": "cheek-relative/0.1",
+  "objectives": [
+    {"metric": "face_delta_L", "stage": "tone", "range": [1, 3], "scale": 2, "weight": 3},
+    {"metric": "face_delta_b", "stage": "tone", "range": [-1.5, 1.5], "scale": 1.5, "weight": 2},
+    {"metric": "cheek_mid_ratio", "stage": "skin", "range": [0.82, 0.95], "scale": 0.1, "weight": 2},
+    {"metric": "cheek_fine_ratio", "stage": "skin", "range": [0.85, 1.05], "scale": 0.1, "weight": 3},
+    {"metric": "hand_gap_increase_L", "stage": "balance", "range": [0, 1], "scale": 2, "weight": 1, "optional": "per_visible_hand"}
+  ],
+  "guards": {
+    "max_black_fraction_increase": 0.005,
+    "max_white_fraction_increase": 0.005,
+    "min_cheek_fine_ratio": 0.8,
+    "max_local_protected_diff_8bit": 0,
+    "min_valid_cheek_pixels": 4096,
+    "on_missing_required_metric": "needs_review"
+  },
+  "delivery": {
+    "mode": "preview",
+    "allow_external_images": false,
+    "allow_automatic_export": false
+  }
+}

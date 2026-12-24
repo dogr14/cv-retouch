@@ -1,0 +1,8 @@
+{
+  "pipeline": "portrait/1",
+  "scope": {"whole": true},
+  "protect": ["background","accessories","clothes"],
+  "steps": [
+    {"op": "beauty", "adjust": {"cheek_width":-1.5,"jaw_width":-3.5,"chin_length":1}}
+  ]
+}

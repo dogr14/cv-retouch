@@ -1,0 +1,10 @@
+{
+  "scope": {"region": "hair"},
+  "protect": ["face_skin", "body_skin", "clothes"],
+  "limits": {"max_skin_changed": 0, "max_new_clipped": 0},
+  "steps": [
+    {"op":"curves","channel":"b","points":[[0,0],[96,99],[192,194],[255,255]]},
+    {"op":"color_balance","opacity":0.25,"midtones":[-1,0,2],"highlights":[-1,0,1],"preserve_luma":true}
+  ],
+  "target": {"metric":"mean_b","delta":0.6,"tolerance":0.05}
+}

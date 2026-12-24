@@ -1,0 +1,5 @@
+# M3.1 | Landmark-based portrait geometry templates
+
+First inspect GitHub implementations, including actual source files, licensing and platform requirements. Separate genuinely reusable open-source examples from commercial SDK demos. Report what each project actually implements. Write original local geometry code, using only this project's native dependencies.
+
+Deliver several small, editable JSON plans for the existing portrait/1 background queue. Cover face contour, independent eye centers, chin, apparent neck length, shoulder and waist width. Derive geometry from the photo's own frozen landmarks and existing GPU pose detector. Use explicit signed values, conservative defaults and local coordinate systems. Make the support taper to zero. Preserve alpha, project protection, region restrictions, background and non-selected pixels. Refuse unsupported poses instead of guessing. Test direction, locality, replay, protected regions and invalid inputs. Do not introduce a new editor, an arbitrary code runner, a cloud service or external model downloads. Document what 2D warps cannot do.

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>title</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/desk.css">
+<link rel="stylesheet" href="/explorer.css">
+<link rel="stylesheet" href="/documents.css">
+<script defer src="/documents.js"></script>
+<script defer src="/explorer.js"></script>
+<script defer src="/jaw-editor.js"></script>
+<script defer src="/masks.js"></script>
+<script defer src="/desk.js"></script>
+<link rel="stylesheet" href="/agent-links.css">
+<script defer src="/agent-links.js"></script>
+</head>
+<body>
+<header>
+  <button id="treeToggle" class="icon" aria-label="显示或隐藏工程" title="显示或隐藏工程 (Ctrl+B)" aria-controls="explorer" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+  <button id="projects" aria-haspopup="dialog" title="新建或打开修图工程" disabled><span id="projectName">工程</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+  <div class="grow"></div>
+  <span id="status"><i></i>本地运行</span>
+  <button id="import" data-icon="add">导入照片</button><input hidden type="file" id="picker" accept="image/jpeg,image/png,.cvproj" multiple>
+  <input hidden type="file" id="packagePicker" accept=".cvproj">
+  <button id="redevelop" hidden disabled>重新显影</button>
+  <button id="export" class="primary" data-icon="download" disabled>导出成片</button>
+</header>
+<main>
+<nav id="explorer" aria-label="工程资源管理器">
+  <div class="row explorerHead"><strong>工程文件</strong><button class="icon" id="reloadTree" title="刷新工程文件" aria-label="刷新工程文件" data-icon="reset"></button></div>
+  <label class="fileSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="findFile" type="search" placeholder="查找工程文件" aria-label="查找工程文件"></label>
+  <div id="fileList" role="tree" aria-label="照片和当前照片的资源"></div>
+</nav>
+<div id="treeResize" role="separator" aria-label="调整工程栏宽度" tabindex="0" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="380"></div>
+<section class="workspace">
+  <div class="docStrip">
+    <div id="docTabs" aria-label="已打开的文件"><button id="photoTab" aria-pressed="true">照片</button></div>
+    <button id="openDoc" title="只读查看 JSON、Python 或 Notebook">打开文件</button>
+    <input hidden type="file" id="docPicker" accept=".json,.ipynb,.py">
+    <button id="splitDoc" aria-pressed="false" disabled title="左侧保留照片，右侧查看文档">分栏</button>
+  </div>
+  <div id="photoPane">
+  <div class="bar">
+    <div class="file"><strong id="filename">正在载入</strong><small id="size"></small></div>
+    <div class="seg" id="modes" hidden>
+      <button data-mode="split" data-icon="split">原图对比</button>
+      <button data-mode="single" data-icon="single" class="active">单图</button>
+    </div>
+    <div class="barEnd"><span id="documentTag"></span>
+      <button class="icon" id="peek" data-icon="eye" title="按住查看原图（空格）" aria-label="按住查看原图"></button>
+      <button class="icon" id="expand" data-icon="expand" title="全屏（F）" aria-label="全屏"></button>
+    </div>
+  </div>
+  <div id="stage" tabindex="0" aria-label="照片预览，滚轮缩放，拖动画面平移">
+    <canvas id="photo"></canvas>
+    <div id="brushRing" hidden></div>
+    <div id="leftTag" class="tag">原图</div><div id="rightTag" class="tag">当前效果</div>
+    <div id="splitter" role="slider" tabindex="0" aria-label="对比分界线" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span data-icon="arrows"></span></div>
+    <div id="resultBar" hidden><span id="resultTitle"></span><button id="exportResult" type="button" title="下载当前结果图">导出结果图</button><button id="backToPhoto" type="button">返回照片</button></div>
+    <div id="loading">正在载入照片…</div>
+  </div>
+  <div class="tools">
+    <div class="group"><button id="fit" data-icon="fit">全图</button><button id="face" class="on" data-icon="face">面部</button></div>
+    <div class="group zoom"><button class="icon" id="less" data-icon="minus" title="缩小"></button><input type="range" id="scale" min="0" max="100" value="45" aria-label="缩放"><button id="more" class="icon" data-icon="plus" title="放大"></button><button id="percent" title="原始像素">100%</button></div>
+    <button class="subtle" id="help" data-icon="keys">快捷键</button>
+  </div>
+  <div class="tray">
+    <div class="counter"><span data-icon="stack">照片</span><strong id="number"></strong></div>
+    <button id="prev" class="icon" data-icon="prev" title="上一张"></button>
+    <div id="film"></div>
+    <button id="next" class="icon" data-icon="next" title="下一张"></button>
+    <span id="projectContext">单图编辑</span>
+  </div>
+  </div>
+  <div id="docPane" hidden></div>
+</section>
+<aside>
+ <div class="adjust">
+   <div class="row"><h1 data-icon="tune"><span id="inspectorName">蒙版与选区</span></h1><button id="timeline" data-icon="stack">处理记录</button></div>
+   <section id="maskPanel" hidden>
+    <section id="agentPanel" hidden>
+     <div class="row"><strong>局部调整</strong><span id="agentVersion"></span></div>
+     <strong id="agentName"></strong>
+     <button id="copyTask" data-icon="copy">复制 Agent 任务参数</button>
+     <small id="agentTip">复制任务参数交给外部 Agent，或输入本地常用指令。按住空格查看本次修改前。</small>
+     <form id="agentForm">
+      <input id="agentText" aria-label="局部调整指令" maxlength="180" placeholder="提亮一点，冷一点" autocomplete="off">
+      <button id="agentSend" class="primary">预览</button>
+     </form>
+
+     <small id="agentStatus" role="status"></small>
+     <small id="agentError" role="alert"></small>
+     <div class="row"><button id="agentUndo">撤回一步</button><button id="agentCancel">取消</button><button id="agentApply" class="primary">应用</button></div>
+    </section>
+    <div class="seg" id="maskMode"><button id="protectionMode">保护层</button><button id="selectionMode">局部选区</button></div>
+    <div id="selectionSource" hidden>
+     <details><summary>局部精修工具</summary><div id="toolPanel"></div>
+      <button id="addTool" disabled>保存选区并添加图层</button></details>
+     <select id="savedSelections" aria-label="已保存的选区"><option value="">新建空白选区</option></select>
+     <input id="selectionName" maxlength="48" placeholder="选区名称，如左脸颊" aria-label="选区名称">
+     <details id="regionCode" hidden><summary>查看选区编号</summary><input id="selectionId" readonly aria-label="选区完整编号" title="选中后可复制"></details>
+     <div class="smartRow">
+      <select id="smartPart" aria-label="智能分区"></select>
+      <select id="smartMerge" aria-label="合并选区"><option value="replace">替换</option><option value="add">加入</option><option value="remove">减去</option></select>
+     </div>
+     <div id="pointPanel" hidden>
+      <div class="seg"><button data-tool="positive">＋ 选中</button><button data-tool="negative">－ 排除</button><button id="popPoint">撤点</button></div>
+      <div class="smartRow">
+       <select id="smartCandidate" aria-label="分割候选"><option value="">自动候选</option><option value="0">候选 1</option><option value="1">候选 2</option><option value="2">候选 3</option></select>
+       <button id="clearPoints">清空点</button>
+      </div>
+     </div>
+     <button id="smartRun">生成选区</button>
+     <small id="smartStatus" role="status"></small>
+     <small>青色为选区，红色为保护区。点击下方色块替换选区。</small>
+    </div>
+    <div id="regions"></div>
+    <label class="row">叠加透明度<input type="range" id="opacity" min="0" max="100" value="48"></label>
+    <div class="seg" id="brushTools"><button data-tool="pan">平移</button><button data-tool="protect">保护笔</button><button data-tool="restore">恢复笔</button></div>
+    <label class="row">笔径 <output id="diameter"></output><input id="brushSize" type="range" min="1" max="150" value="24"></label>
+    <label class="row" id="hardRow" hidden>硬度 <output id="hardValue"></output><input id="hardness" type="range" min="0" max="100" value="50"></label>
+    <label class="row" id="flowRow" hidden>不透明度 <output id="flowValue"></output><input id="flow" type="range" min="1" max="100" value="80"></label>
+    <small id="protectHelp">红色区域不参与修图。恢复笔还原原有选区。</small>
+    <div class="row"><button id="backStroke">撤销</button><button id="forwardStroke">重做</button><button id="clearMask">清空</button></div>
+    <div class="row"><button id="discardMask">放弃修改</button><button id="applyMask" class="primary">应用保护层</button></div>
+    <button id="jawEditor" type="button" title="使用已保存的选区与保护层">下颌曲线 · 实验预览</button>
+    <details class="fineTools" id="photoHistory" hidden><summary>版本记录</summary>
+     <button id="refine" disabled>查看旧版记录</button>
+     <small>旧版和精细版分别保存选区与处理记录。</small>
+    </details>
+   </section>
+   <button id="pending" hidden aria-live="polite"></button>
+ </div>
+</aside>
+</main>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button class="icon" data-icon="close" id="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

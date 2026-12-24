@@ -1,0 +1,76 @@
+.workspace{grid-template-rows:35px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.docStrip,#docTabs,.docTab,.docBar,.cellHead{display:flex;align-items:center;min-width:0}
+.docStrip{grid-column:1/-1;background:#252526;border-bottom:1px solid #1e1e1e;padding-right:4px;height:35px}
+#docTabs{overflow:auto;scrollbar-width:thin;flex:1;height:100%}
+.docStrip button,.docBar button,.cellHead button{font-size:11px;border-radius:2px;padding:3px 7px;flex-shrink:0;color:#cccccc}
+.docStrip button:hover:not(:disabled),.docBar button:hover:not(:disabled),.cellHead button:hover:not(:disabled){background:#3c3c3c}
+.docTab,#photoTab{flex-shrink:0;height:100%;border-right:1px solid #1e1e1e;border-radius:0}
+.docTab{display:flex;align-items:center;background:#2d2d30}
+#photoTab{background:#2d2d30;color:#969696;border:0;padding:0 12px;font-size:12px}
+.docTab button{border:0;border-radius:0;height:100%;padding:0 8px;background:transparent;color:#969696;font-size:12px}
+.docTab .closeDoc{width:24px;padding:0;font-size:14px;color:#8b8b8b}
+#docTabs button:not(.closeDoc){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:205px;height:100%;border-radius:0;padding:0 12px;line-height:35px}
+.docTab:has([aria-pressed=true]),#photoTab[aria-pressed=true]{box-shadow:inset 0 1px 0 var(--accent);background:#1e1e1e;color:#fff}
+.docTab:has([aria-pressed=true]) button:not(.closeDoc){color:#fff}
+#docTabs [aria-pressed=true],#splitDoc[aria-pressed=true],.cellHead .runCell,.docBar .runAll{color:var(--mint)}
+#photoPane{min-width:0;min-height:0;display:grid;grid-template-rows:34px minmax(0,1fr) 28px 34px;grid-column:1;grid-row:2}
+#docPane{min-height:0;min-width:0;grid-column:1;grid-row:2;z-index:1;background:#1e1e1e}
+.reading:not(.divided) #photoPane{visibility:hidden}
+.emptyProject .docStrip{display:none}
+.emptyProject #photoPane{grid-row:1;grid-template-rows:1fr}
+.docPanel{height:100%;display:flex;flex-direction:column;min-height:0}
+.docBar{border-bottom:1px solid var(--line);background:#252526;padding:4px 6px;gap:4px;flex-wrap:wrap;min-height:32px}
+.docBar small{overflow-wrap:anywhere;margin-inline:4px}
+.docBar .docOrigin{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:10.5px;color:#8b8b8b}
+.docBar .runLabel{font-size:11px;color:var(--muted);white-space:nowrap}
+.docBar .stopRun{color:#f48771;border-color:#6b2b2b;background:#3a2020}
+.docBar .stopRun:hover:not(:disabled){background:#4d2626}
+.docBody{min-height:0;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#424242 transparent;padding:10px;background:#1e1e1e}
+.docBody pre{font:12px/1.55 var(--mono);tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;color:#d4d4d4}
+.sourceText{padding:6px 10px;margin:0;background:#252526;border:1px solid #2d2d30}
+.tok-property{color:#9cdcfe}.tok-string{color:#ce9178}.tok-number{color:#b5cea8}
+.tok-keyword{color:#c586c0}.tok-comment{color:#6a9955}
+.cellNo{font:11px var(--mono);color:#8b8b8b}
+.cellCode{font-size:11px;color:var(--muted)}
+.cellCode summary{cursor:pointer;padding:4px 10px;background:#252526;color:#c5c5c5}
+.cellOptions{display:flex;gap:4px;padding-inline:4px;flex-wrap:wrap}
+.cellOptions button{color:var(--mint);padding:3px 6px}
+.cellCode summary:hover,.cvCell[data-state=completed] .cellNo,.cvCell[data-state=cached] .cellNo{color:var(--success)}
+.cvCell[data-state=running]{border-color:var(--accent)}
+.cvCell[data-state=failed]{border-color:var(--error)}
+.cvCell[data-state=failed] .cellHead small{color:#f48771}
+.runProgress{height:3px;flex:1 0 100%;accent-color:var(--accent)}
+.docBar .referenceRun{font-size:11px;max-width:min(210px,100%);height:24px;padding:0 4px;background:#3c3c3c;border:1px solid #3c3c3c;border-radius:2px;color:#e7e7e7}
+.runCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.runCompare img{display:block;margin-top:4px}
+.cvCell{max-width:980px;margin:0 auto 10px;border:1px solid #3c3c3c;border-radius:2px;overflow:hidden;background:#252526}
+.cvCell:focus-within{border-color:var(--accent)}
+.cellHead{padding:4px 8px;gap:4px;flex-wrap:wrap;font-size:11px;background:#2d2d30;border-bottom:1px solid #3c3c3c}
+.cellHead strong{font-weight:500;color:#e7e7e7}
+.cellHead small{margin-left:auto;overflow-wrap:anywhere;color:#8b8b8b;font-family:var(--mono)}
+.cvCell pre{margin:0;padding:10px}
+.cellOutput:not(:empty){padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cellOutput details,.cellOutput .cvResult{grid-column:1/-1;color:var(--mint);font-size:12px}
+.cellOutput .proportionLine{grid-column:1/-1;font-size:11px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-family:var(--mono);color:#c5c5c5}
+.cellOutput .trialLine{grid-column:1/-1;font-size:11px;font-family:var(--mono);color:#c5c5c5}
+.cellOutput summary{cursor:pointer;color:#c5c5c5}
+.winnerPlan{grid-column:1/-1;justify-self:start;background:#094771;color:#fff;font-size:11px;border:1px solid #1177bb}
+.winnerPlan:hover:not(:disabled){background:#1177bb}
+.cvImage{display:block;min-width:0;white-space:normal;cursor:zoom-in;padding:0;text-align:center;color:#8b8b8b;font:10.5px/1.6 var(--mono);overflow-wrap:anywhere;background:#1e1e1e;border:1px solid transparent;border-radius:2px}
+.cvImage:hover{border-color:var(--accent);background:#1e1e1e}
+.cvImage img{display:block;width:100%;max-height:52vh;object-fit:contain;background:#181818}
+@media(min-width:900px){
+ .workspace.divided{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .divided #docPane{grid-column:2;border-left:1px solid var(--line)}
+ .divided #photoPane{overflow:hidden;grid-template-rows:34px minmax(0,1fr) 28px}
+ .divided :is(.tray,#size,#help,#scale,#documentTag){display:none}
+ .divided .tools{padding:0 4px;display:flex;flex-wrap:wrap;gap:0;justify-content:space-between}
+ .divided .tools button{padding-inline:4px}
+}
+@media(max-width:899px){
+ .workspace.divided{grid-template-rows:35px minmax(0,2fr) minmax(0,3fr)}
+ .divided #docPane{grid-row:3}
+ .divided #photoPane{grid-template-rows:minmax(0,1fr)}
+ .divided :is(.bar,.tools,.tray){display:none}
+ .docBody{padding:6px}
+}

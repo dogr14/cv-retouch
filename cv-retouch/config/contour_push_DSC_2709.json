@@ -1,0 +1,11 @@
+{
+  "pipeline": "portrait/1",
+  "scope": {"whole": true},
+  "protect": ["accessories", "face_skin", "body_skin", "hair"],
+  "steps": [
+    {"op": "liquify", "silhouette": true, "moves": [
+      {"start": [0.2742, 0.72], "end": [0.2802, 0.72], "radius": 0.069},
+      {"start": [0.8704, 0.72], "end": [0.8644, 0.72], "radius": 0.069}
+    ]}
+  ]
+}

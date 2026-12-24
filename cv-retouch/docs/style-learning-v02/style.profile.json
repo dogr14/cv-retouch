@@ -1,0 +1,48 @@
+{
+  "schema": "changzhao.style/0.2",
+  "id": "cool-soft-demo",
+  "revision": 1,
+  "status": "illustrative_unfitted",
+  "label": "冷调柔光 · 结构示例",
+  "references": [],
+  "preference_scope": "session",
+  "intent": [
+    "轻微冷调",
+    "高光柔和"
+  ],
+  "excluded": [
+    "肤质",
+    "形变",
+    "局部选区"
+  ],
+  "direct_settings": "direct.settings.json",
+  "search": {
+    "mode": "absolute",
+    "other_parameters": "locked",
+    "max_trials_including_center": 12,
+    "axes": {
+      "color.ev": {
+        "min": -0.2,
+        "max": 0.2,
+        "step": 0.05
+      },
+      "color.warmth": {
+        "min": -6,
+        "max": 2,
+        "step": 2
+      },
+      "strength": {
+        "min": 0.4,
+        "max": 0.8,
+        "step": 0.1
+      }
+    }
+  },
+  "requires": [
+    "preserve_alpha",
+    "no_warp",
+    "check_highlight_clipping"
+  ],
+  "fitted_metrics": null,
+  "approved_by_user": false
+}

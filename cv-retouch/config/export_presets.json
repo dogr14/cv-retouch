@@ -1,0 +1,10 @@
+{
+  "高质量 JPEG": {"version":1,"format":"jpeg","options":{"quality":92,"subsampling":"4:4:4","progressive":true,"optimize":true}},
+  "网络 JPEG": {"version":1,"format":"jpeg","options":{"quality":80,"subsampling":"4:2:0"},"resize":{"mode":"long_edge","long_edge":2048}},
+  "无损 PNG": {"version":1,"format":"png","options":{"compress_level":6}},
+  "归档 TIFF": {"version":1,"format":"tiff","options":{"compression":"lzw"}},
+  "PSD 合成图": {"version":1,"format":"psd"},
+  "PSB 大型文档": {"version":1,"format":"psb"},
+  "WebP": {"version":1,"format":"webp","options":{"quality":90,"lossless":false,"method":4}},
+  "AVIF": {"version":1,"format":"avif","options":{"quality":85,"speed":6,"subsampling":"4:4:4"}}
+}

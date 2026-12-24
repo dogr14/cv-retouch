@@ -1,0 +1,5 @@
+{
+  "pipeline":"portrait/1",
+  "scope":{"region":"face_skin"},
+  "steps":[{"op":"face_slim","version":"face_slim/1","adjust":{"jaw_width":-2}}]
+}

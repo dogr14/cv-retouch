@@ -1,0 +1,8 @@
+{
+  "pipeline": "portrait/1",
+  "scope": {"whole": true},
+  "protect": ["background","accessories","clothes"],
+  "steps": [
+    {"op": "beauty", "adjust": {"eye_size":4}}
+  ]
+}

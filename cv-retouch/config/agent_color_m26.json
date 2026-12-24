@@ -1,0 +1,30 @@
+{
+  "scope": {"region":"hair"},
+  "protect": ["face_skin", "body_skin", "clothes"],
+  "limits": {"max_skin_changed":0, "max_new_clipped":0},
+  "steps": [
+    {
+      "op":"gradient_map", "opacity":0.12,
+      "stops":[[0,[14,20,35]],[120,[112,121,135]],[255,[248,247,242]]],
+      "luma":{"low":96,"high":255,"feather":24}
+    },
+    {
+      "op":"selective_color", "group":"yellows", "mode":"relative",
+      "yellow":-12, "cyan":2, "luma":{"low":146,"feather":24}
+    },
+    {
+      "op":"channel_mixer", "opacity":0.3,
+      "matrix":[[96,4,0],[1,98,1],[0,3,97]],
+      "luma":{"low":120,"feather":24}
+    },
+    {
+      "op":"color_balance", "midtones":[-2,0,3], "highlights":[-1,0,2],
+      "preserve_luma":true, "luma":{"low":112,"feather":32}
+    },
+    {
+      "op":"split_tone", "shadow_hue":215, "shadow_strength":2,
+      "highlight_hue":42, "highlight_strength":1, "balance":-10, "opacity":0.4,
+      "luma":{"low":112,"high":232,"feather":24}
+    }
+  ]
+}

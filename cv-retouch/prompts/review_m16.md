@@ -1,0 +1,3 @@
+# Local review desk · M1.5.1 / M1.6
+
+Keep the review desk on loopback. Prefer port 8765, fall back on bind conflicts, and verify the page and catalog before opening the actual URL. Expose one versioned registry for five base controls and five facial controls. Reuse frozen semantic masks, native CPU rendering and existing export guards. Cache each A/B preview independently, reject stale responses and prevent votes on unfinished previews. Preserve old drafts, votes and recipes. Test with disposable storage and compare a real preview against a full export. Never change original images, historical outputs or real preference records.

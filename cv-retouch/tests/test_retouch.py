@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"src"/"scripts"))
 import retouch_core as core
 from retouch import DEFAULT, SRGB, load, metadata
 from retouch_core import cv2, np, process, validate
@@ -129,7 +129,7 @@ class Commands(unittest.TestCase):
             original = filename.read_bytes()
 
             def run(command,folder,*args,ok=True):
-                result = subprocess.run([sys.executable,str(ROOT/"scripts/retouch.py"),command,
+                result = subprocess.run([sys.executable,str(ROOT/"src/scripts/retouch.py"),command,
                     "--input",str(filename),"--out",str(base/folder),*map(str,args)],
                     stdout=subprocess.PIPE,stderr=subprocess.PIPE)
                 self.assertEqual(result.returncode==0,ok,result.stdout+result.stderr)
@@ -165,8 +165,8 @@ class Commands(unittest.TestCase):
             self.assertEqual(load(path,False).shape,(3200,1800,3))
             path = path.with_suffix(".png")
             Image.new("I;16",(40,40)).save(path)
-            with self.assertRaisesRegex(ValueError,"8-bit"):
-                metadata(path)
+            self.assertEqual(metadata(path)[1]["bit_depth"],16)
+            self.assertEqual(load(path,False).shape,(40,40,3))
 
 
 if __name__=="__main__":

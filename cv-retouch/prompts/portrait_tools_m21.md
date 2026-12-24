@@ -1,0 +1,5 @@
+# M2.1 | Scriptable portrait editing
+
+Build a reproducible, local CV counterpart to Photoshop tools for portrait photography. Inventory the existing M2.0 pipeline and map Photoshop tool families to implemented, approximate and pending capabilities. Research upstream GitHub projects, licenses, dependencies and compatibility. Prefer existing NumPy, OpenCV and Pillow dependencies. Do not copy incompatible code or require model inference.
+
+Implement missing operations as composable, ordered JSON steps with a Python API and CLI. Support per-step masks, protection, opacity and blend modes. Prioritize tonal control, local repair, dodge and burn, texture and sharpening. Preserve source pixels outside selections and original alpha. Reject invalid parameters and prevent overwrites. Provide runnable examples, regression tests on synthetic fixtures, and a Chinese guide with limitations and follow-up milestones. Keep M2.0 recipes compatible. Verify the CLI and test suite. Report actual coverage honestly, including gaps in Photoshop parity.

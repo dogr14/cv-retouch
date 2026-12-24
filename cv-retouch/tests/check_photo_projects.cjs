@@ -1,0 +1,52 @@
+// Run against an isolated Desk with exactly one disposable imported photo.
+const {chromium}=require('playwright-core');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:930}});
+  page.setDefaultTimeout(15000);
+  const errors=[];
+  page.on('pageerror',e=>{console.log(e.message);errors.push(e.message);});
+  page.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())});
+  const url=process.argv[2];
+  assert.match(url,/^http:\/\/127\.0\.0\.1:\d+\/p\/[0-9a-f]{32}\/$/);
+  await page.route('**/api/agent-links',route=>route.fulfill({json:{}}));
+  await page.goto(url);
+  await page.waitForFunction(()=>assets&&!busy&&!refining);
+  assert.equal(await page.locator('#fileList .photo').count(),1);
+  const sha=await page.evaluate(()=>item.sha256);
+  const before=await page.evaluate(()=>request('cache'));
+  assert(before.preview_bytes>0);
+  await page.locator('#projects').click();
+  await page.getByRole('button',{name:'缓存管理',exact:true}).click();
+  await page.getByRole('button',{name:'清理可重建缓存',exact:true}).click();
+  await page.locator('#content [role=status]').filter({hasText:'已清理磁盘预览'}).waitFor();
+  const cleared=await page.evaluate(()=>request('cache'));
+  assert.equal(cleared.preview_bytes,0);
+  await page.reload();
+  await page.waitForFunction(()=>assets&&!busy&&!refining);
+  const restored=await page.evaluate(()=>request('cache'));
+  assert.equal(restored.preview_bytes,before.preview_bytes);
+  console.log('Preview bytes before, cleared, rebuilt',before.preview_bytes,cleared.preview_bytes,restored.preview_bytes);
+  await page.evaluate(()=>documents.open({key:'test-photo-doc',label:'test.json'},{x:1}));
+  assert.equal(await page.locator('.docTab').count(),1);
+  await page.locator('#photoTab').click();
+  await page.waitForSelector('#fileList [data-key="agentRuns"]');
+  await page.locator('[aria-label^="管理照片工程"]').click();
+  await page.waitForSelector('#modal[open]');
+  await page.getByRole('button',{name:'移入回收站',exact:true}).click();
+  await page.waitForSelector('.emptyStart');
+  assert.equal(await page.locator('.docTab').count(),0);
+  await page.reload();
+  await page.waitForSelector('.emptyStart');
+  await page.getByRole('button',{name:'打开回收站'}).click();
+  await page.locator('#fileList .trashed').click();
+  await page.locator('#content button.primary').click();
+  await page.waitForFunction(()=>assets&&!busy&&!refining);
+  assert.equal(await page.evaluate(()=>item.sha256),sha);
+  assert.equal(await page.locator('#fileList .trashed').count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('Photo menu, trash, empty workspace, reload and restore OK');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

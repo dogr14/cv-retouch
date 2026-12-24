@@ -1,0 +1,15 @@
+{
+  "preset": "clear",
+  "strength": 0.6,
+  "frequency": {},
+  "plan": {},
+  "color": {
+    "ev": 0,
+    "warmth": 0,
+    "tint": 0,
+    "contrast": 0,
+    "highlights": -5,
+    "shadows": 3,
+    "saturation": -4
+  }
+}
