@@ -1,0 +1,11 @@
+# 根目录的本地测试与旧目录截图
+/.tmp-*/
+/image.png
+
+# 本机复测相册。日常精修输入放在 cv-retouch/local/inputs/。
+/*_7720846370810733888/
+
+# 桌面系统生成的文件
+Thumbs.db
+Desktop.ini
+.DS_Store
