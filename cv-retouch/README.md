@@ -8,6 +8,16 @@
 
 ## 入口
 
+- **M6.6.4 面部明暗塑形（试验）**　[效果对照与实测](docs/portrait-m664.md) · [英文开发提示词](prompts/portrait_m664.md) · [单图与批量试修](examples/batch_m664.py)
+
+- **M6.6.3 眼下与法令纹阴影淡化（试验）**　[原尺寸对照与实测](docs/portrait-m663.md) · [英文开发提示词](prompts/portrait_m663.md) · [单图与批量试修](examples/batch_m663.py)
+
+- **M6.6.2 局部祛瑕与肤色修复（试验）**　[逐点对照与实测](docs/portrait-m662.md) · [英文开发提示词](prompts/portrait_m662.md) · [预览与指定修补](examples/batch_m662.py)
+
+- **M6.6.1 小脸阴影自适应提亮（试验）**　[原尺寸对照与实测](docs/portrait-m661.md) · [英文开发提示词](prompts/portrait_m661.md) · [单图与批量试修](examples/batch_m661.py)
+
+- **M6.6 自然磨皮与边缘保护（试验）**　[原尺寸对照与实测](docs/portrait-m66.md) · [英文开发提示词](prompts/portrait_m66.md) · [单图与批量试修](examples/batch_m66.py)
+
 - **M6.5.3 对话试修（设计稿）**　[中文方案](docs/chat-retouch-m653.md) · [英文开发任务书](prompts/chat_retouch_m653.md) · [英文修图提示词](prompts/chat_retouch_runtime.md) · [中文指令示例](prompts/retouch_by_chat.md)。无需打开审片页或手动导出标注。
 
 - **参考图调色**　用 `cz.match(photo, reference)` 生成可编辑的调色配方，再交给 `cz.grade()`。见[使用指南与验证结果](docs/sdk-match.md) · [受限运行示例](examples/agent_match.py) · [英文开发提示词](prompts/reference_match.md)
