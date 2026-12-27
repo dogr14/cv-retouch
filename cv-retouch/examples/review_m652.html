@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐点试修 · M6.5.2</title>
+<style>
+:root{color-scheme:dark;--bg:#101416;--surface:#191f22;--edge:#333e42;--dim:#afbbbe;--ink:#eef1ef;--sand:#f0cb94;--mint:#a1e0cf}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;margin:0}
+header,main,footer{margin:auto;max-width:1590px;padding:20px clamp(14px,2.7vw,44px)}
+header,nav,.line,.summary,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.line,.summary,.tools{justify-content:space-between}
+header{border-bottom:1px solid var(--edge)}
+nav{gap:8px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:.04em}h2{font-size:18px;overflow-wrap:anywhere}h3{font-size:15px}
+small,p{color:var(--dim);font-size:13px}strong{color:var(--mint)}
+.tag{font:600 11px/1.8 Consolas,monospace;color:var(--sand);letter-spacing:.16em}
+button,select,.file{font:inherit;padding:8px 12px;color:var(--ink);background:#232b2e;border:1px solid var(--edge);border-radius:7px;cursor:pointer}
+button:hover,.file:hover,select:hover{border-color:var(--sand)}
+button:focus-visible,select:focus-visible,.file:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+.file{position:relative}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.primary,button[aria-pressed=true]{background:var(--sand);color:#211e18;border-color:var(--sand);font-weight:600}
+main{display:grid;grid-template-columns:224px minmax(0,1fr) clamp(338px,30vw,442px);align-items:start;gap:22px}
+#gallery{display:grid;gap:8px;margin-top:18px}
+#gallery button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:6px;background:transparent;border:1px solid transparent}
+#gallery button:hover{background:var(--surface)}
+#gallery button[aria-current=true]{background:#2c302e;border-color:var(--sand)}
+#gallery img{width:52px;height:62px;object-fit:cover;border-radius:5px}
+#gallery span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#gallery small{display:block;margin-top:4px;font-size:12px}
+aside h3{margin-top:4px}
+progress{display:block;margin:9px 0 4px;height:5px;width:100%;accent-color:var(--mint)}
+section{min-width:0}
+.tools{padding:11px 12px;background:var(--surface);margin-top:13px;border-radius:10px 10px 0 0}
+.tools button,#picker button{padding:6px 10px}
+#viewport{background:#080c0d;height:clamp(344px,56vh,680px);display:grid;place-items:center;overflow:hidden}
+#portrait{position:relative}#portrait>img{width:100%;height:100%;display:block}
+#markers button{position:absolute;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid white;box-shadow:0 1px 4px #0008;background:#1114;padding:0}
+#markers button[aria-pressed=true]{width:25px;height:25px;border-color:#ffe29c;box-shadow:0 0 0 2px #13141594}
+#markers button[data-selected=true]{background:#48caae80}
+.foot{padding:12px;border-radius:0 0 10px 10px;background:var(--surface)}
+#inspector{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:18px;display:grid;gap:16px}
+#picker{gap:6px}#picker button{font-variant-numeric:tabular-nums}
+#picker button[data-mark=soften]{border-color:var(--mint)}
+.patches{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+figure{margin:0;text-align:center}
+.window{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:#0a0e0f;border-radius:6px}
+.window img,.window canvas{position:absolute;left:50%;top:50%;transform-origin:0 0;image-rendering:pixelated;pointer-events:none}
+.window canvas{transform:translate(-50%,-50%)}
+figcaption{font-size:13px;padding:6px 0;color:var(--dim)}
+#caption{color:var(--sand)}
+.minor{background:transparent;padding:6px 9px;font-size:13px}
+#hold{user-select:none;touch-action:none}#detail.holding #after,#detail.holding #coverage{visibility:hidden}
+.minorRow{display:flex;gap:8px;margin:2px 0 8px}
+#actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#actions button[aria-pressed=true]{background:var(--mint);border-color:var(--mint)}
+#actions button{padding:9px 4px}
+#output{width:100%;margin-top:7px}#choice{border-top:1px solid var(--edge);padding-top:14px}
+#next{color:var(--mint);width:100%}
+#message{font-size:13px;color:var(--sand);margin-top:6px}
+footer{padding-top:0}
+.summary{border:1px solid var(--edge);background:var(--surface);border-radius:11px;padding:16px 20px;gap:14px}
+dialog{background:#1c2326;border:1px solid #455157;color:var(--ink);width:min(570px,95vw);padding:23px;border-radius:14px}
+dialog::backdrop{background:#000a}dialog p{margin:11px 0}
+ul{padding:0;list-style:none;max-height:42vh;overflow:auto}li{border-top:1px solid var(--edge);padding:12px 0;overflow-wrap:anywhere}
+li small{display:block}code{color:var(--mint)}[hidden]{display:none!important}
+@media(max-width:1160px){
+main{grid-template-columns:minmax(0,1fr) minmax(334px,42%);gap:16px}
+aside{grid-column:1/-1}#gallery{display:flex;overflow:auto;margin-top:6px;padding-bottom:4px}
+#gallery button{flex:none;width:184px;grid-template-columns:38px minmax(0,1fr);padding:4px}
+#gallery img{width:38px;height:46px}aside progress{display:none}
+}
+@media(max-width:770px){
+main{grid-template-columns:1fr;padding-top:10px;gap:12px}header{padding-block:12px}h1{font-size:19px}h2{font-size:16px}
+button,select,.file{padding:7px 9px}#viewport{height:clamp(260px,43vh,460px)}.tools{margin-top:6px}
+#inspector{padding:13px;gap:12px}.summary{padding:14px}header nav{gap:6px}
+.window{max-width:225px;margin:auto}
+}
+</style>
+<header>
+  <div><div class="tag">CV RETOUCH　 /　 M6.5.2</div><h1>逐点试修</h1></div>
+  <nav>
+    <label class="file">导入标注<input id="load" type="file" accept=".json"></label>
+    <button id="draft">保存草稿</button>
+    <button id="order" class="primary">核对试修单</button>
+  </nav>
+</header>
+<main id="work">
+  <aside>
+    <div class="line"><h3>待复核照片</h3><small id="photoCount"></small></div>
+    <progress id="progress" value="0"></progress><small id="count"></small>
+    <div id="gallery" aria-label="照片"></div>
+  </aside>
+  <section>
+    <div class="line"><h2 id="name"></h2><small id="who"></small></div>
+    <div class="tools"><nav id="levels"><button data-level="light">轻柔</button><button data-level="balanced">均衡</button><button data-level="strong">加强</button></nav>
+      <button id="pins" class="minor">隐藏标记</button></div>
+    <div id="viewport"><div id="portrait"><img id="face" alt="当前档人像裁片"><div id="markers"></div></div></div>
+    <p class="foot">点击圆圈定位疑点。上方按钮只切换预览，实际生成的档位由“整张输出”决定。</p>
+  </section>
+  <section id="inspector">
+    <div class="line"><h3 id="spot"></h3><nav id="picker" aria-label="选择疑点"></nav></div>
+    <div>
+      <div class="patches">
+        <figure><div class="window"><img id="before" alt="当前档局部"></div><figcaption id="baseCaption"></figcaption></figure>
+        <figure><div class="window" id="detail"><img id="compare" alt=""><img id="after" alt="试淡预览"><canvas id="coverage" width="256" height="256" hidden></canvas></div><figcaption id="caption">局部试淡</figcaption></figure>
+      </div>
+      <div class="minorRow"><button class="minor" id="hold">按住看试淡前</button><button class="minor" id="area">显示改动范围</button></div>
+      <p id="stats"></p>
+    </div>
+    <div><div class="line"><h3>此处处理</h3><small>再点一次可撤销</small></div>
+      <div id="actions"><button data-mark="keep">保留</button><button data-mark="soften">淡化</button><button data-mark="uncertain">难判断</button></div>
+    </div>
+    <div id="choice">
+      <label>整张输出<select id="output">
+        <option value="">三档各一张</option><option value="light">仅轻柔档</option>
+        <option value="balanced">仅均衡档</option><option value="strong">仅加强档</option>
+        <option value="original">保留原片，跳过整张</option><option value="none">都不合适，跳过整张</option>
+      </select></label>
+      <p id="message" aria-live="polite"></p>
+    </div>
+    <button id="next">下一个未评价位置 →</button>
+  </section>
+</main>
+<footer>
+  <div class="summary">
+    <div><h3 id="summary" aria-live="polite"></h3><p>仅处理选为“淡化”的位置。保留、难判断和未评价的位置沿用当前档。</p></div>
+    <button id="check">查看明细</button>
+  </div>
+</footer>
+<dialog id="plan">
+  <div class="line"><h2>核对试修单</h2><button class="minor" id="close">返回审片</button></div>
+  <p id="planCount"></p><ul id="items"></ul>
+  <p>导出后，将 <code>m652-selection.json</code> 拖到审片页同目录的 <code>apply.cmd</code>，也可双击启动器选择文件。试修结果写入新工程。</p>
+  <button class="primary" id="export">导出试修单</button>
+</dialog>
+<script type="application/json" id="payload">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {faces,blank,audit}=JSON.parse($("payload").textContent);
+const levels={light:"轻柔",balanced:"均衡",strong:"加强"};
+const actions={keep:"保留",soften:"淡化",uncertain:"难判断"};
+const version="M6.5.1";
+let labels=structuredClone(blank), active=0, slot=0, level="balanced", dirty=false;
+const label=(f,entries=labels)=>entries.find(l=>l.round===f.round);
+const veto=l=>l.preference==="none"||l.preference==="original";
+const all=faces.flatMap((f,i)=>f.points.map((p,j)=>({i,j,index:p.index})));
+function order(entries=labels){
+  const items=[];
+  for(const f of faces){
+    const l=label(f,entries), points=f.points.filter(p=>l.spots[p.index]==="soften").map(p=>p.index+1);
+    if(points.length&&!veto(l))items.push({round:f.round,points,levels:l.preference?[l.preference]:Object.keys(levels)});
+  }
+  return {version:"M6.5.2",audit_sha256:audit,items};
+}
+function button(text,handler){
+  const b=document.createElement("button");b.textContent=text;b.onclick=handler;return b;
+}
+const cards=faces.map((f,i)=>{
+  const card=button("",()=>open(i,0));
+  card.dataset.round=f.round;
+  const img=document.createElement("img");img.alt="";img.src=f.root+"original.png";img.loading="lazy";
+  const name=document.createElement("span");name.textContent=f.source;
+  name.append(document.createElement("small"));card.append(img,name);card.title=f.source;
+  $("gallery").append(card);return card;
+});
+function size(){
+  if(!faces.length)return;
+  const f=faces[active],box=$("viewport"),scale=Math.min(box.clientWidth/f.width,box.clientHeight/f.height);
+  $("portrait").style.width=f.width*scale+"px";$("portrait").style.height=f.height*scale+"px";
+}
+new ResizeObserver(size).observe($("viewport"));
+function held(on){
+  $("detail").classList.toggle("holding",on);
+  $("caption").textContent=on?"试淡前":$("coverage").hidden?"局部试淡":"青色为实际改动";
+}
+function render(){
+  const f=faces[active],p=f.points[slot],trial=p.preview[level],scale=Math.min(6,Math.max(2,Math.floor(40/p.radius)));
+  const url=f.root+level+".png";
+  for(const id of ["face","before","compare"]){
+    if($(id).getAttribute("src")!==url)$(id).src=url;
+  }
+  $("after").src=trial.src;
+  const position=(x,y)=>"scale("+scale+") translate("+(-x-.5)+"px,"+(-y-.5)+"px)";
+  $("before").style.transform=$("compare").style.transform=position(p.x,p.y);
+  $("after").style.transform=position(p.preview.x,p.preview.y);
+  const ctx=$("coverage").getContext("2d");
+  ctx.clearRect(0,0,256,256);ctx.fillStyle="rgba(12,224,202,.7)";
+  for(const [x,y,n] of trial.runs)ctx.fillRect(128+(x-.5)*scale,128+(y-.5)*scale,n*scale,scale);
+  $("area").disabled=!trial.runs.length;
+  if(!trial.runs.length)$("coverage").hidden=true;
+  $("area").textContent=$("coverage").hidden?"显示改动范围":"隐藏改动范围";held(false);
+  $("baseCaption").textContent=levels[level]+"档";
+  $("stats").textContent=scale+" 倍放大　·　"+trial.changed+" 像素变化　·　最多提亮 "+trial.lift+" 级";
+  $("spot").textContent="疑点 "+(p.index+1);
+  for(const b of $("levels").children)b.setAttribute("aria-pressed",b.dataset.level===level);
+  for(const group of ["markers","picker"]){
+    $(group).replaceChildren();
+    f.points.forEach((pt,i)=>{
+      const marker=group==="markers",title="疑点 "+(pt.index+1);
+      const b=button(marker?"":String(pt.index+1),()=>{slot=i;render()});
+      b.title=title;b.setAttribute("aria-label",title);b.setAttribute("aria-pressed",slot===i);
+      if(marker){
+        b.style.left=(pt.x+.5)*100/f.width+"%";b.style.top=(pt.y+.5)*100/f.height+"%";
+      }
+      $(group).append(b);
+    });
+  }
+  size();summary();
+}
+function open(index,pos){
+  if(!faces.length)return;
+  active=index;slot=pos;
+  const f=faces[index];
+  $("name").textContent=f.source;$("who").textContent="人物 "+f.subject+" · "+f.points.length+" 处疑点";
+  $("output").value=label(f).preference||"";
+  if(levels[label(f).preference])level=label(f).preference;
+  cards.forEach((b,i)=>b.setAttribute("aria-current",index===i));
+  render();
+}
+function summary(){
+  const {items}=order();
+  const n=items.reduce((t,i)=>t+i.points.length,0), outputs=items.reduce((t,i)=>t+i.levels.length,0);
+  const total=all.filter(p=>label(faces[p.i]).spots[p.index]).length;
+  $("progress").max=all.length||1;$("progress").value=total;
+  $("count").textContent=total+" / "+all.length+" 处已评价";
+  $("next").disabled=total===all.length;
+  $("summary").textContent=items.length+" 张人像　·　"+n+" 处待淡化　·　预计生成 "+outputs+" 张试修图";
+  $("export").disabled=!n;
+  if(!faces.length)return;
+  const f=faces[active],l=label(f),p=f.points[slot];
+  const here=items.find(i=>i.round===f.round);
+  $("message").textContent=veto(l)?"此照片已整张跳过。":here?"将淡化第 "+here.points.join("、")+" 处，生成 "+here.levels.length+" 张。":"此照片尚未选中淡化位置。";
+  cards.forEach((b,i)=>{
+    const r=faces[i],v=label(r);
+    b.querySelector("small").textContent=veto(v)?"整张跳过":r.points.filter(pt=>v.spots[pt.index]).length+" / "+r.points.length+" 已评 · "+r.points.filter(pt=>v.spots[pt.index]==="soften").length+" 淡化";
+  });
+  for(const b of $("actions").children)b.setAttribute("aria-pressed",b.dataset.mark===l.spots[p.index]);
+  f.points.forEach((pt,j)=>{
+    const v=l.spots[pt.index];
+    $("markers").children[j].dataset.selected=v==="soften"&&!veto(l);
+    $("picker").children[j].dataset.mark=v||"";
+    $("picker").children[j].title=actions[v]||"未评价";
+  });
+}
+for(const b of $("levels").children)b.onclick=()=>{level=b.dataset.level;render()};
+for(const b of $("actions").children)b.onclick=()=>{
+  const f=faces[active],i=f.points[slot].index,v=label(f).spots;
+  v[i]=v[i]===b.dataset.mark?null:b.dataset.mark;dirty=true;summary();
+};
+$("output").onchange=()=>{
+  label(faces[active]).preference=$("output").value||null;dirty=true;
+  if(levels[$("output").value])level=$("output").value;
+  render();
+};
+$("next").onclick=()=>{
+  const start=all.findIndex(p=>p.i===active&&p.j===slot)+1;
+  const next=all.slice(start).concat(all.slice(0,start)).find(p=>!label(faces[p.i]).spots[p.index]);
+  if(next)open(next.i,next.j);
+};
+$("hold").onpointerdown=e=>{$("hold").setPointerCapture(e.pointerId);held(true)};
+$("hold").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();held(true)}};
+for(const name of ["blur","pointerup","pointercancel","keyup","lostpointercapture"])$("hold").addEventListener(name,()=>held(false));
+$("area").onclick=()=>{$("coverage").hidden=!$("coverage").hidden;render()};
+$("pins").onclick=()=>{$("markers").hidden=!$("markers").hidden;$("pins").textContent=$("markers").hidden?"显示标记":"隐藏标记"};
+$("order").onclick=$("check").onclick=()=>{
+  const {items}=order();
+  $("items").replaceChildren();$("planCount").textContent=items.length?$("summary").textContent:"试修单为空。选择“淡化”后才会生成试修图。";
+  for(const item of items){
+    const f=faces.find(f=>f.round===item.round);
+    const li=document.createElement("li"),info=document.createElement("small");
+    li.textContent=f.source+" · 人物 "+f.subject;
+    info.textContent="疑点 "+item.points.join("、")+"　·　"+item.levels.map(k=>levels[k]).join(" / ");
+    li.append(info);$("items").append(li);
+  }
+  $("plan").showModal();
+};
+$("close").onclick=()=>$("plan").close();
+function download(isDraft){
+  const selection=order();
+  if(!isDraft&&!selection.items.length)return;
+  const out={version,labels,...(isDraft?{draft:audit}:{selection})};
+  const file=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+  const link=document.createElement("a");link.href=URL.createObjectURL(file);
+  link.download=isDraft?"m652-draft.json":"m652-selection.json";link.click();dirty=false;
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+}
+$("draft").onclick=()=>download(true);$("export").onclick=()=>download(false);
+const same=(a,b)=>{
+  if(a===b)return true;
+  if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+  return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&same(a[k],b[k]));
+};
+function validate(input){
+  if(input.version!==version||!Array.isArray(input.labels)||input.labels.length!==blank.length||
+     Object.keys(input).some(k=>!["version","labels","draft","selection"].includes(k))||
+     ("draft" in input&&(input.draft!==audit||"selection" in input)))throw Error();
+  const byRound=new Map(input.labels.map(x=>[x.round,x]));
+  const checked=blank.map(key=>{
+    const v=byRound.get(key.round);
+    if(!v||Object.keys(v).length!==Object.keys(key).length||
+      !["round","input_sha256","group","state","chosen","proof"].every(k=>v[k]===key[k])||
+      typeof v.note!=="string"||!v.rating||Object.keys(v.rating).length!==3||
+      !Object.keys(levels).every(k=>[null,"natural","weak","strong","artifact","uncertain"].includes(v.rating[k]))||
+      ![null,"correct_skip","false_reject","uncertain"].includes(v.decision)||
+      ![null,"original","none",...Object.keys(levels)].includes(v.preference)||
+      !Array.isArray(v.spots)||v.spots.length!==key.spots.length||
+      !v.spots.every(k=>[null,...Object.keys(actions)].includes(k)))throw Error();
+    if(v.state==="candidate"?v.decision!==null:v.preference!==null||Object.values(v.rating).some(Boolean))throw Error();
+    return v;
+  });
+  if("selection" in input&&!same(input.selection,order(checked)))throw Error();
+  return checked;
+}
+$("load").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const checked=validate(JSON.parse(await file.text()));
+    if(dirty&&!confirm("替换当前未导出的标注吗？"))return;
+    labels=checked;dirty=false;open(0,0);
+  }catch{alert("导入失败。请核对审片批次、标注和试修单。当前选择未变。")}
+  finally{e.target.value=""}
+};
+$("photoCount").textContent=faces.length+" 张";
+if(faces.length)open(0,0);
+else{$("work").hidden=true;$("summary").textContent="本批没有需要单独试淡的位置。";$("export").disabled=true}
+</script></html>

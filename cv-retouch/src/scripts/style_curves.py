@@ -82,13 +82,18 @@ def ambient_samples(parts):
     return tuple(np.concatenate(items) for items in zip(*found))
 
 
-def signature(rgb):
+def signature(rgb, *, extended=False):
     stats = describe(rgb)
     # Prefer low-chroma patches to red fabric or foliage as illuminant evidence.
-    lab = cv2.cvtColor(rgb.reshape(-1,1,3).astype(np.float32)/255,cv2.COLOR_RGB2Lab)[:,0]
+    peak = 65535 if rgb.dtype == np.uint16 else 255
+    lab = cv2.cvtColor(rgb.reshape(-1,1,3).astype(np.float32)/peak,cv2.COLOR_RGB2Lab)[:,0]
     light,a,b = lab.T
     chroma = np.hypot(a,b)
     q1,q3 = np.percentile(light,[25,75])
+    if extended:
+        c90,c98 = np.percentile(chroma,[90,98])
+        stats.update(L25=round(float(q1),5),L75=round(float(q3),5),
+                     C90=round(float(c90),5),C98=round(float(c98),5))
     for name,mask in (("dark",light<=q1),("bright",light>=q3)):
         neutral = mask & (chroma<=18) & (light>3) & (light<97)
         if neutral.sum()>=max(16,mask.sum()*.08):

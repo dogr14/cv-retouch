@@ -10,10 +10,14 @@ if _scripts not in sys.path:
 
 from . import project
 from .maintenance import cleanup
+from .grading import grade, looks
+from ._cube import filters
+from .matching import match
 from .arrays import load, save, preview, compare, mask, frequency, apply, warp, landmarks, segment
 
 _api = {fn.__name__: fn for fn in
-        (load, save, preview, compare, mask, frequency, apply, warp, landmarks, segment, cleanup)}
+        (load, save, preview, compare, mask, frequency, apply, grade, looks, filters, match, warp,
+         landmarks, segment, cleanup)}
 _api.update({"project." + name: getattr(project, name) for name in ("create", "open", "step", "keep")})
 
 
@@ -25,7 +29,13 @@ def tools():
 def describe(name):
     """Return signature, units and limitations for a public function."""
     fn = _api[name]
-    return {"name": name, "signature": str(inspect.signature(fn)), "doc": inspect.getdoc(fn)}
+    info = {"name": name, "signature": str(inspect.signature(fn)), "doc": inspect.getdoc(fn)}
+    if name == "grade":
+        import color_ops
+        from ._cube import descriptions
+        info["steps"] = color_ops.describe()
+        info["filters"] = descriptions()
+    return info
 
 
 def help(name):

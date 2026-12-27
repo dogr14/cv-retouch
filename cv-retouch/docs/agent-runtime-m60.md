@@ -41,6 +41,10 @@ cz.save(cz.compare(photo, candidate), "compare.png")
 
 查看 cz.tools()、cz.describe("warp") 或 cz.help("frequency")。默认 sRGB、RGB(A) 通道顺序、uint8 或 uint16。编辑函数返回新数组。蒙版用 bool、uint8 0～255 或浮点 0～1。apply 使用引擎的 1024 网格，不能代替原尺寸硬保护。warp 要求原尺寸硬保护。preview 和 compare 返回 8 位数组，save 只写新 PNG。需要高精度母版、RAW 显影、P3 交付或正式图层时继续走原流程。受限任务无法填充引擎的共享 RAW 缓存。
 
+需要原尺寸调色或组合多个颜色步骤时，使用 [cz.grade 与三种试调配方](sdk-grade.md)。保护蒙版中的满值区域保持原样。用 [cz.filters 与本地 .cube](open-filters.md) 加载摄影滤镜。
+
+有一张指定参考照片时，可用 [cz.match](sdk-match.md) 得到可编辑的 grade 配方。示例支持用 `--reference-sha256` 固定第二个输入，便于检查重放时参考图是否改变。
+
 ## 重放与留存
 
 将 $old 改成之前打印的完整轮次目录。重放校验脚本与输入文件，然后分配新轮次。

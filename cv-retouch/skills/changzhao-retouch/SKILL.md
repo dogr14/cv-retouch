@@ -39,9 +39,17 @@ description: 用本地 GPU 分割和命令行修场照、人像 JPEG 或透明 P
 
 单人脸部与身体皮肤的厚涂效果使用 src/scripts/style_m13.py。读 docs/pearl-m13.md，先用 apply 定位，之后同图用 retune 加小型参数补丁，replay 冻结重放。换图只带 profile.json。先看报告的 mode、warnings、guards_failed，再看 face.png 和 compare.jpg。侧转脸仅做宽范围处理，锁脸时禁止强行添加点光。不得把 DSC_2692 的手工坐标套到新照片。
 
+## 独立工程调色
+
+按[Python 调色指南](../../docs/sdk-grade.md)使用 `cz.grade` 和 `cz.looks()`。按原尺寸提供选区与保护图。优先输出小尺寸对照和参数报告，选定后再导出大图。保留半透明像素。区分 `ev` 档位和 `cz.apply` 的局部曝光步数。只在用户指定后保存个人调色偏好。
+
+使用[摄影滤镜](../../docs/open-filters.md)前查 `cz.describe("grade")["filters"]`，再用 `cz.grade(photo, **cz.filters()[name])`。外部 sRGB 3D LUT 直接传 `lut=本地路径`，无需改项目代码。保留 `report=True` 返回的 `stats["filter"]` 及原始 LUT 供重放。用 `examples/agent_grade.py --args --filters` 对照五款滤镜。近黑白银盐建议全强度且不加局部保护。
+
 ## 参考作品调色
 
-用户要求提取参考风格、迁移预设或限定范围搜索时，读 docs/style-m12.md 并使用 src/scripts/style_m12.py。只取指定作品。extract 保存 style.json，fit 为目标原片拟合 profile.json，apply 套用固定参数，replay 读取对应原片的 recipe.json 和同目录蒙版。需要围绕已有非皮肤预设搜索时，给 fit 传 --seed-profile 和 --radius。每次使用新目录。
+独立 Python 工程用[参考图调色指南](../../docs/sdk-match.md)中的 `recipe, info = cz.match(photo, ref, protect=guard, report=True)` 生成单图配方。先看 warnings，再用 `cz.grade(photo, protect=guard, **recipe)` 渲染。只分析用户指定的参考，跨图须重新创建选区和保护图。保留配方、原片与对应蒙版。统计距离只用于辅助选择，先审片。
+
+多作品共识、M1.2 预设迁移或限定范围搜索时，读 docs/style-m12.md 并使用 src/scripts/style_m12.py。只取指定作品。extract 保存 style.json，fit 为目标原片拟合 profile.json，apply 套用固定参数，replay 读取对应原片的 recipe.json 和同目录蒙版。需要围绕已有非皮肤预设搜索时，给 fit 传 --seed-profile 和 --radius。每次使用新目录。
 
 逐图保留 brief、masks、tone、skin、balance、review、finish 七步的 retouch.ipynb 与 events.jsonl。先读单行结果、warnings、guards_failed 和 compare.jpg。rejected 不交付成片，pending_review 等待审片。只在用户明确选择后记录偏好。参考图有多种照明时检查 high_spread，避免把场景亮度误记成长期偏好。
 

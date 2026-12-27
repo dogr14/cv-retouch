@@ -137,23 +137,27 @@ def quantize(values,dtype):
     return np.rint(values).clip(0,255).astype(np.uint8)
 
 
-def grade(rgb, cfg, working_profile="sRGB"):
-    if not any(cfg.values()):
-        return
+def grade_linear(c, cfg, working_profile="sRGB"):
+    """Apply Studio's base controls to floating linear RGB, before gamut handling."""
     wr,wg,wb=work.WEIGHTS[working_profile]
     t, g = cfg["warmth"]*.002, cfg["tint"]*.002
     gains = np.array([1+t+g/2, 1-g, 1-t+g/2], np.float32) * (2.0**float(cfg["ev"]))
+    c = c*gains
+    y = (c[...,0]*wr + c[...,1]*wg + c[...,2]*wb)[...,None]
+    v = np.clip(y, 0, 1)
+    # Tonal adjustments taper towards black and white.
+    scale = 1 + .008*(cfg["shadows"]*(1-v)**4 + cfg["highlights"]*4*v*(1-v))
+    c = (y + (c-y)*(1+cfg["saturation"]*.01))*scale
+    return (c-.18)*(1+cfg["contrast"]*.008)+.18
+
+
+def grade(rgb, cfg, working_profile="sRGB"):
+    if not any(cfg.values()):
+        return
     for row in range(0, len(rgb), TILE):
         block = rgb[row:row+TILE,:,:3]
         c = block.astype(np.float32) / maximum(block)
-        c = work.linear(c,working_profile)
-        c *= gains
-        y = (c[:,:,0]*wr + c[:,:,1]*wg + c[:,:,2]*wb)[:,:,None]
-        v = np.clip(y, 0, 1)
-        # Tonal adjustments taper towards black and white.
-        scale = 1 + .008*(cfg["shadows"]*(1-v)**4 + cfg["highlights"]*4*v*(1-v))
-        c = (y + (c-y)*(1+cfg["saturation"]*.01))*scale
-        c = (c-.18)*(1+cfg["contrast"]*.008)+.18
+        c = grade_linear(work.linear(c,working_profile),cfg,working_profile)
         np.clip(c, 0, 1, out=c)
         c = work.encode(c,working_profile)
         block[:] = np.rint(c*maximum(block)).astype(block.dtype)

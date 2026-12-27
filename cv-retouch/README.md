@@ -8,6 +8,26 @@
 
 ## 入口
 
+- **M6.5.3 对话试修（设计稿）**　[中文方案](docs/chat-retouch-m653.md) · [英文开发任务书](prompts/chat_retouch_m653.md) · [英文修图提示词](prompts/chat_retouch_runtime.md) · [中文指令示例](prompts/retouch_by_chat.md)。无需打开审片页或手动导出标注。
+
+- **参考图调色**　用 `cz.match(photo, reference)` 生成可编辑的调色配方，再交给 `cz.grade()`。见[使用指南与验证结果](docs/sdk-match.md) · [受限运行示例](examples/agent_match.py) · [英文开发提示词](prompts/reference_match.md)
+
+- **Python 调色**　用 `cz.grade()` 编辑。`cz.looks()` 提供[基础配方与局部调色](docs/sdk-grade.md)，`cz.filters()` 提供[五款开源滤镜与本地 .cube 接入指南](docs/open-filters.md)。[对照示例](examples/agent_grade.py) · [英文开发提示词](prompts/open_filters.md)
+
+- **M6.5.2 人工确认后逐点试修**　[操作与验收](docs/selective-m652.md) · [英文任务书](prompts/selective_m652.md) · [本机逐点审片页](local/projects/20261227-M652-review/work/review.html) · [试修入口](examples/select_m652.py)
+
+- **M6.5.1 皮肤疑点复核与强度校准**　[局部试淡、同档对照与实测](docs/skin-m651.md) · [英文任务书](prompts/skin_m651.md) · [受限试修入口](examples/batch_m651.py) · [局部试淡入口](examples/spot_review_m651.py)
+
+- **M6.5 皮肤精修试验**　[单图使用、三档审片与实测](docs/skin-m65.md) · [英文任务书](prompts/skin_m65.md) · [受限试修入口](examples/batch_m65.py)
+
+- **M6.4.3 人物选择与面部保护**　[单图使用、复测与审片](docs/protection-m643.md) · [英文任务书](prompts/protection_m643.md)
+
+- **M6.4.2 多尺度人脸复核**　[复现与留出组结果](docs/stability-m642.md) · [英文任务书](prompts/stability_m642.md)
+
+- **M6.4.1 跨图重试与误拒复核**　[复现与实测](docs/stability-m641.md) · [英文任务书](prompts/stability_m641.md)
+
+- **M6.4 跨图稳定性试验**　[操作与结果](docs/stability-m64.md) · [英文任务书](prompts/stability_m64.md)
+
 - **M6.0 Agent 独立试修**　[本地 Python 接口、低权限运行与重放](docs/agent-runtime-m60.md) · [英文任务书](prompts/agent_runtime_m60.md) · [示例](examples/agent_preview.py)。用项目虚拟环境 `import changzhao as cz`，通过 `cz.tools()` 查询已有能力。
 
 - **独立脚本修图工程**　[双击新建文件夹](new-project.cmd) · [分轮试修、保留成片和清理](docs/retouch-jobs.md)。同一任务共用一个 `local/projects/<日期-工程名>/`。工作台继续使用原有工程和回收站。

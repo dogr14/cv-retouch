@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/t0saki/lumix-original-looks",
+  "commit": "708f98d97a26b123128480050c2a1459c8a58cca",
+  "license": "MIT",
+  "source": "latent/luts/",
+  "filters": {
+    "almond": {
+      "description": "杏色 · 微暖肤色，柔和反差",
+      "strength": 1.0,
+      "file": "06Almond.cube",
+      "sha256": "8a236521d80768cc15c3a22433807d9d0df49e2dd8ea725e4487862e3877e213"
+    },
+    "voile": {
+      "description": "轻纱 · 提亮中间调，淡彩高光",
+      "strength": 0.9,
+      "file": "07Voile.cube",
+      "sha256": "adce6a80048f481d2142c7a21968c14e5fe5731e6691b4a09e9e6c048d9132bf"
+    },
+    "splice": {
+      "description": "放映 · 深暗部，暖高光，电影感",
+      "strength": 0.85,
+      "file": "10Splice.cube",
+      "sha256": "29140f773b487a2888dc44ee096d7195635ca0d1023b5532832f1a7036bf5c84"
+    },
+    "sodium": {
+      "description": "夜灯 · 靛蓝夜色，金色灯光",
+      "strength": 0.95,
+      "file": "11Sodium.cube",
+      "sha256": "6595d7cf3aa024adbac86043e60f01d819a51a4c83f5d9938d87b8f2759bd150"
+    },
+    "argent": {
+      "description": "银盐 · 近黑白，建议全强度且不做局部混合",
+      "strength": 1.0,
+      "file": "12Argent.cube",
+      "sha256": "0f38ff7487770a3fe0dfdb05a43ad324167ac73975b569d037511afd60b506a9"
+    }
+  }
+}

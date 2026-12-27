@@ -88,11 +88,11 @@ def validate(adjust):
     return result
 
 
-def transform(rgb,steps,working_profile="sRGB"):
-    """Transform N x 3 native samples. Quantization is deferred until mask blending."""
+def transform(rgb,steps,working_profile="sRGB",*,encoded=None):
+    """Use original native samples for luma gates. Optional float input is consumed in place."""
     weights=grade.Y if working_profile=="sRGB" else np.array(work.WEIGHTS[working_profile],np.float32)
     peak=maximum(rgb)
-    a=rgb.astype(np.float32)/peak
+    a=rgb.astype(np.float32)/peak if encoded is None else encoded
     baseline=None
     for p in steps:
         if p["opacity"]==0:
