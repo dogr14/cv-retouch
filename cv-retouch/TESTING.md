@@ -38,3 +38,5 @@ npm.cmd install --package-lock-only --ignore-scripts
 
 Ruff 首轮检查语法、未定义引用和典型逻辑错误。历史风格与旧测试里的路径注入按模块逐步清理。portrait/worker.py 的外部符号由流水线拼接提供，额外对拼接后的完整程序执行 F821 检查。
 若 python 未指向 3.12，请传入 `-Python` 和解释器完整路径。检查环境独立放在 local/env/checks，工作台启动器仍使用 local/env/.venv。
+
+Edge 合成检查只替换模型推理输出，使用固定的分区和关键点。文件选择、HTTP 上传、渲染、工作区写入和人像面板均走实际代码。它不验证 DirectML 质量。CI 对全部 test_*.py 执行发现，独立的 check_* 及真实照片验收留在本机。

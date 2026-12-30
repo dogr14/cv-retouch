@@ -15,3 +15,7 @@
 前端通过服务请求修改状态。服务负责版本、并发和文件登记，SDK 负责计算和验证。SDK 初始化仍为旧内核注册 src/scripts，新增调用先走 changzhao 公共接口。避免从算法模块反向导入 HTTP 服务。
 
 Git 保存源码、配置和合成测试。local/projects 保存独立试修任务，local/processed 保存工作台数据，local/models 保存模型，local/checks 保存验收证据。仅在副本中演练恢复。
+
+## 兼容性清单
+
+JPEG 缩略图由 [review_preview](src/scripts/review_preview.py) 生成，原 review_web.proxy 入口保留。新代码用 [skin_chroma](src/changzhao/portrait/skin_chroma.py) 调用颜色计划和通道偏移。examples/batch_m665.py 通过旧模块文件读取源代码，pipeline.assemble 也按文件名拼接 chroma_m665、relief_m663、sculpt_m664 和 finish_m666。旧任务保存处理器摘要及配方版本。迁移其余三个内核前，先逐项核对独立示例、源码拼接与旧任务重放，避免改变摘要。

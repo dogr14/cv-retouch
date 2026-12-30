@@ -7,6 +7,9 @@ async function check(url, image) {
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
+    page.on("response", r => {
+      if (r.status() >= 400 && r.url().includes("/api/")) errors.push([r.status(), r.url()]);
+    });
     await page.goto(url);
     const [picker] = await Promise.all([
       page.waitForEvent("filechooser"),
