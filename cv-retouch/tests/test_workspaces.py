@@ -10,7 +10,7 @@ from threading import Thread
 from unittest import TestCase
 from unittest.mock import patch
 
-import changzhao  # Register legacy scripts through the installed SDK.
+import changzhao  # noqa: F401 - Register legacy scripts through the installed SDK.
 import review_web as web
 import local_agent
 import task_bridge

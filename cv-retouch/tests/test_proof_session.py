@@ -1,12 +1,11 @@
 """M4.7 retained proofs. Synthetic files only, no models or external services."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from pathlib import Path
 import sqlite3
 import unittest
 from unittest.mock import patch
 
-import changzhao  # Register legacy scripts through the installed SDK.
+import changzhao  # noqa: F401 - Register legacy scripts through the installed SDK.
 import export_image
 import raw_develop
 import test_media_io

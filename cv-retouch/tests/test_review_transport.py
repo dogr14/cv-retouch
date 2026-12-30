@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 import unittest
 
-import changzhao  # Register the installed SDK's legacy script imports.
+import changzhao  # noqa: F401 - Register the installed SDK's legacy script imports.
 import review_http
 import review_web as web
 

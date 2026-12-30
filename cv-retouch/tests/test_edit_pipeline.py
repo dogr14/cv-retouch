@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock
 from types import SimpleNamespace
 
-import changzhao  # Register legacy scripts through the installed SDK.
+import changzhao  # noqa: F401 - Register legacy scripts through the installed SDK.
 import review_web as web
 import local_agent
 import search_agent

@@ -1,6 +1,5 @@
 """Local single-image retouching desk. Bind only to loopback. No external resources."""
 import argparse
-import agent_links
 import source_io
 import export_image
 import delivery_proof
@@ -18,7 +17,6 @@ from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
-import shutil
 import socket
 import sqlite3
 import tempfile
@@ -39,7 +37,7 @@ import portrait_masks
 import smart_regions
 import agent_tasks
 import edit_pipeline
-import layer_preview
+import layer_preview as layer_preview  # Compatibility for existing workbench clients.
 import color_agent
 import agent_notebook
 import agent_timeline
@@ -50,9 +48,9 @@ import portrait_desk
 import preview_cache
 from review_preview import proxy
 from pearl_detail import AXES, validate, np
-from project_paths import ROOT, SRC, PROCESSED
+from project_paths import ROOT, PROCESSED
+from review_http import FILES as FILES, WEB as WEB, Handler
 
-from review_http import FILES, WEB, Handler
 STORE = PROCESSED/"review-local"
 MAX_FILE = source_io.LIMIT
 BASE=m14.base.DEFAULT
