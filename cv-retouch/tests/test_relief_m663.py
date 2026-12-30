@@ -1,15 +1,9 @@
 """Known lighting, geometry and containment controls for M6.6.3."""
-import importlib.util
-from pathlib import Path
 import unittest
 
 import numpy as np
 
-
-spec = importlib.util.spec_from_file_location(
-    'relief_m663', Path(__file__).resolve().parents[1]/'src/changzhao/portrait/relief_m663.py')
-app = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(app)
+from changzhao.portrait import facial_relief as app, relief_m663
 
 
 class ReliefTests(unittest.TestCase):
@@ -28,6 +22,14 @@ class ReliefTests(unittest.TestCase):
         self.hollow = np.exp(-((self.x-100)**2/350+(self.y-107)**2/72))
         self.fold = np.exp(-((self.x-111)**2/65+(self.y-155)**2/280))
         self.rgb = self.flat-np.rint(12*(self.hollow+self.fold))[..., None].astype('uint8')
+
+    def test_frozen_import_matches_public_interface(self):
+        self.assertIs(app.guides, relief_m663.guides)
+        self.assertEqual(app.STRENGTHS, relief_m663.STRENGTHS)
+        for region in ("eyes", "folds", "both"):
+            frozen = relief_m663.relief(self.rgb, self.rgb, self.w, self.p, 100,
+                                        self.edge, self.spots, region)[0]
+            np.testing.assert_array_equal(self.plan(region), frozen)
 
     def plan(self, region='both', original=None):
         return app.relief(self.rgb if original is None else original, self.rgb, self.w,
