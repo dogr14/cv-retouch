@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 
 import changzhao as cz
+from changzhao.portrait import chroma_m665
 from changzhao.run import digest, execute
 
 
@@ -19,7 +20,7 @@ def assemble():
         return Path(__file__).with_name(name+'.py').read_text('utf8')
     loader, marker, _ = source('worker_m663').partition('\ndef run(source, path, key):')
     require(marker and 'def load_inputs(' in loader, 'Unknown M6.6.3 loader')
-    code = '\n\n'.join((loader, source('chroma_m665'), source('worker_m665')))
+    code = '\n\n'.join((loader, Path(chroma_m665.__file__).read_text('utf8'), source('worker_m665')))
     compile(code, 'color.py', 'exec')
     return code
 

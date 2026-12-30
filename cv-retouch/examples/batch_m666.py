@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 
 import changzhao as cz
+from changzhao.portrait import finish_m666
 from changzhao.run import digest, execute
 
 
@@ -20,8 +21,8 @@ read, write, require = color.read, color.write, color.require
 
 
 def assemble():
-    code = '\n\n'.join(Path(__file__).with_name(k+'_m666.py').read_text('utf8')
-                       for k in ('finish', 'worker'))
+    code = (Path(finish_m666.__file__).read_text('utf8') + '\n\n'
+            + Path(__file__).with_name('worker_m666.py').read_text('utf8'))
     compile(code, 'finish.py', 'exec')
     return code
 

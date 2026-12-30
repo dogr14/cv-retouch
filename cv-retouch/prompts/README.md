@@ -17,10 +17,10 @@
 | M6.6 | [自然磨皮与边缘保护](portrait_m66.md) | [structure_m66.py](../examples/structure_m66.py) | [纹理与边缘](../tests/test_structure_m66.py) |
 | M6.6.1 | [小脸阴影提亮](portrait_m661.md) | [recovery_m661.py](../examples/recovery_m661.py) | [提亮范围](../tests/test_recovery_m661.py) |
 | M6.6.2 | [局部祛瑕与肤色修复](portrait_m662.md) | [spots_m662.py](../examples/spots_m662.py) | [点位与修补](../tests/test_spots_m662.py) |
-| M6.6.3 | [眼下与法令纹淡化](portrait_m663.md) | [relief_m663.py](../examples/relief_m663.py) | [阴影与保护区](../tests/test_relief_m663.py) |
-| M6.6.4 | [面部明暗塑形](portrait_m664.md) | [sculpt_m664.py](../examples/sculpt_m664.py) | [光向与力度](../tests/test_sculpt_m664.py) |
-| M6.6.5 | [局部肤色均匀化](portrait_m665.md) | [chroma_m665.py](../examples/chroma_m665.py) | [偏色与亮度](../tests/test_chroma_m665.py) |
-| M6.6.6 | [光影与脸颈协调](portrait_m666.md) | [finish_m666.py](../examples/finish_m666.py) | [纹理与颈部采样](../tests/test_finish_m666.py) |
+| M6.6.3 | [眼下与法令纹淡化](portrait_m663.md) | [relief_m663.py](../src/changzhao/portrait/relief_m663.py) | [阴影与保护区](../tests/test_relief_m663.py) |
+| M6.6.4 | [面部明暗塑形](portrait_m664.md) | [sculpt_m664.py](../src/changzhao/portrait/sculpt_m664.py) | [光向与力度](../tests/test_sculpt_m664.py) |
+| M6.6.5 | [局部肤色均匀化](portrait_m665.md) | [chroma_m665.py](../src/changzhao/portrait/chroma_m665.py) | [偏色与亮度](../tests/test_chroma_m665.py) |
+| M6.6.6 | [光影与脸颈协调](portrait_m666.md) | [finish_m666.py](../src/changzhao/portrait/finish_m666.py) | [纹理与颈部采样](../tests/test_finish_m666.py) |
 
 ## 查找其他任务书
 

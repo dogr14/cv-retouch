@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 
 import changzhao as cz
+from changzhao.portrait import relief_m663
 from changzhao.run import digest, execute
 
 
@@ -19,8 +20,8 @@ read, write, require = prior.read, prior.write, prior.require
 
 
 def assemble():
-    code = '\n\n'.join(Path(__file__).with_name(name+'_m663.py').read_text('utf8')
-                       for name in ('relief', 'worker'))
+    code = (Path(relief_m663.__file__).read_text('utf8') + '\n\n'
+            + Path(__file__).with_name('worker_m663.py').read_text('utf8'))
     compile(code, 'relief.py', 'exec')
     return code
 

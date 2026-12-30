@@ -4,7 +4,7 @@
 
 用 [NumPy、OpenCV 和 Pillow](requirements.txt) 处理静态照片，使用 ONNX Runtime DirectML 做本地模型推理。手动修图从「镜序」工作台开始，自动试修和复测使用独立脚本。两种方式均保留原片。
 
-[本机分阶段审片页](local/projects/20261230-M667-review-02/work/index.html) · [M6.6.7 首轮评测](next/evaluation-m667.md) · [下一步开发计划](next/README.md)
+[M6.7 统一试修指南](docs/portrait-m67.md) · [本机批量审片页](local/projects/20261230-M67-portrait-05/work/index.html) · [M6.6.7 分阶段审片](local/projects/20261230-M667-review-02/work/index.html) · [下一步开发计划](next/README.md)
 
 ## 首次配置
 

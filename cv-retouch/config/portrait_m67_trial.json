@@ -1,0 +1,11 @@
+{
+  "version": "M6.7",
+  "steps": {
+    "skin": "light",
+    "recovery": "light",
+    "relief": "light",
+    "sculpt": "balanced",
+    "color": "off",
+    "finish": "balanced"
+  }
+}

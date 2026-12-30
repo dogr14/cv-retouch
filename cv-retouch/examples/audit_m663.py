@@ -15,7 +15,7 @@ from changzhao.run import digest
 spec = importlib.util.spec_from_file_location('batch_m663', Path(__file__).with_name('batch_m663.py'))
 batch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(batch)
-model = batch.module('relief_m663')
+model = batch.relief_m663
 read, write, require = batch.read, batch.write, batch.require
 prior = batch.prior.helpers.audit
 

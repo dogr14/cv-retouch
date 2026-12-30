@@ -1,6 +1,6 @@
 # M6.6.5 局部肤色均匀化（试验）
 
-[英文开发提示词](../prompts/portrait_m665.md) · [算法](../examples/chroma_m665.py) · [运行入口](../examples/batch_m665.py) · [受限处理](../examples/worker_m665.py) · [像素验收](../examples/audit_m665.py) · [专项测试](../tests/test_chroma_m665.py)
+[英文开发提示词](../prompts/portrait_m665.md) · [算法](../src/changzhao/portrait/chroma_m665.py) · [运行入口](../examples/batch_m665.py) · [受限处理](../examples/worker_m665.py) · [像素验收](../examples/audit_m665.py) · [专项测试](../tests/test_chroma_m665.py)
 
 这一步面向脸颊或下巴上小范围的偏红、偏黄。它在 [M6.6.4 均衡档](portrait-m664.md)上工作，以同一张脸相近光照下的邻近皮肤为参照。整张照片的色温、整体肤色和大面积腮红不作为修正目标。若要匹配一张参考照片的色调，请看[参考图调色](sdk-match.md)。
 

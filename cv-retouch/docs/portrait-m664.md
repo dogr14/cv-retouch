@@ -1,6 +1,6 @@
 # M6.6.4 面部明暗塑形（试验）
 
-[英文开发提示词](../prompts/portrait_m664.md) · [塑形算法](../examples/sculpt_m664.py) · [试修入口](../examples/batch_m664.py) · [受限处理](../examples/worker_m664.py) · [像素验收](../examples/audit_m664.py) · [专项测试](../tests/test_sculpt_m664.py)
+[英文开发提示词](../prompts/portrait_m664.md) · [塑形算法](../src/changzhao/portrait/sculpt_m664.py) · [试修入口](../examples/batch_m664.py) · [受限处理](../examples/worker_m664.py) · [像素验收](../examples/audit_m664.py) · [专项测试](../tests/test_sculpt_m664.py)
 
 在 [M6.6.3](portrait-m663.md) 均衡档上，顺着原有光向轻抬脸颊受光面，压低外侧和偏下的暗面。只改局部亮度，保留脸型、五官位置和通道间色差。鼻梁、鼻尖、眉眼、嘴唇及上游已保护的其他部位保持原样。沿用上游的眼下和法令纹保护，不引入 M6.6.2 的人工选点。工作台默认设置、偏好和正式成片均未改变。
 

@@ -4,6 +4,8 @@
 
 ## 用自己的照片试修
 
+需要在一份配方里开关六个步骤时，请看 [M6.7 统一试修](../docs/portrait-m67.md)。下面的独立脚本继续用于分阶段对照和历史复测。
+
 安装本地 SDK，准备[人像分割](../docs/retouch.md)和[面部定位模型](../docs/protection-m643.md)。在 `cv-retouch` 目录打开 PowerShell，将下方路径改为自己的照片。
 
 ~~~powershell

@@ -7,7 +7,7 @@ import numpy as np
 
 
 spec = importlib.util.spec_from_file_location(
-    'relief_m663', Path(__file__).resolve().parents[1]/'examples/relief_m663.py')
+    'relief_m663', Path(__file__).resolve().parents[1]/'src/changzhao/portrait/relief_m663.py')
 app = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)
 

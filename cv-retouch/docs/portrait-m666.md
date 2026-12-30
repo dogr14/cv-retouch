@@ -1,6 +1,6 @@
 # M6.6.6 面部光影与脸颈协调（试验）
 
-[开发任务](../prompts/portrait_m666.md) · [光影算法](../examples/finish_m666.py) · [受限执行](../examples/worker_m666.py) · [批处理](../examples/batch_m666.py) · [像素审计](../examples/audit_m666.py) · [一致性检查](../examples/compare_m666.py) · [专项测试](../tests/test_finish_m666.py)
+[开发任务](../prompts/portrait_m666.md) · [光影算法](../src/changzhao/portrait/finish_m666.py) · [受限执行](../examples/worker_m666.py) · [批处理](../examples/batch_m666.py) · [像素审计](../examples/audit_m666.py) · [一致性检查](../examples/compare_m666.py) · [专项测试](../tests/test_finish_m666.py)
 
 本步骤在 [M6.6.5](portrait-m665.md) 的均衡档上处理脸部皮肤。若上游没有修正颜色，则沿用已核验的上游基准。颈部只用于取样。工作台默认参数、人工祛瑕选点和成片目录保持不变。
 

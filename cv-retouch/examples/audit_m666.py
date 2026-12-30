@@ -16,7 +16,7 @@ from changzhao.run import digest
 spec = importlib.util.spec_from_file_location('batch_m666', Path(__file__).with_name('batch_m666.py'))
 batch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(batch)
-model = batch.module('finish_m666')
+model = batch.finish_m666
 prior = batch.upstream.prior
 read, write, require = batch.read, batch.write, batch.require
 board = batch.upstream.board

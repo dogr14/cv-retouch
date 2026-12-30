@@ -1,6 +1,6 @@
 # M6.6.3 眼下与法令纹阴影淡化（试验）
 
-[英文开发提示词](../prompts/portrait_m663.md) · [局部光照算法](../examples/relief_m663.py) · [试修入口](../examples/batch_m663.py) · [受限脚本](../examples/worker_m663.py) · [验收脚本](../examples/audit_m663.py) · [专项测试](../tests/test_relief_m663.py)
+[英文开发提示词](../prompts/portrait_m663.md) · [局部光照算法](../src/changzhao/portrait/relief_m663.py) · [试修入口](../examples/batch_m663.py) · [受限脚本](../examples/worker_m663.py) · [验收脚本](../examples/audit_m663.py) · [专项测试](../tests/test_relief_m663.py)
 
 本版轻抬下眼睑下方、泪沟附近以及鼻翼至嘴角外侧的柔和阴影。使用 [M6.6.1](portrait-m661.md) 均衡档作为固定基准，三档只改变新增提亮量。保持原始几何和 RGB 通道间差值。无法改变眼袋形状或消除色素性暗沉。没有复用 M6.6.2 的选点，工作台、偏好与正式成片保持原样。
 
