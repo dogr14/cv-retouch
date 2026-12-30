@@ -6,7 +6,7 @@
 .\tools\check.ps1
 ~~~
 
-检查脚本安装锁定依赖和可编辑 SDK，检查导入、静态规则、自动化用例、启动诊断和 Edge 无头测试。浏览器使用 playwright-core 与 msedge 通道，不下载浏览器。未发现测试或任一步失败均返回非零。远端结果单独记录。
+检查脚本安装锁定依赖和可编辑 SDK，检查导入、静态规则和拼接后的处理器源码。随后启动临时服务并执行 Edge 无头导入。浏览器检查成功后，独立的 Python 进程才开始发现测试。浏览器使用 playwright-core 与 msedge 通道，不下载浏览器。未发现测试或任一步失败均返回非零。远端结果单独记录。
 
 ## 本机复核
 
@@ -40,3 +40,14 @@ Ruff 首轮检查语法、未定义引用和典型逻辑错误。历史风格与
 若 python 未指向 3.12，请传入 `-Python` 和解释器完整路径。检查环境独立放在 local/env/checks，工作台启动器仍使用 local/env/.venv。
 
 Edge 合成检查只替换模型推理输出，使用固定的分区和关键点。文件选择、HTTP 上传、渲染、工作区写入和人像面板均走实际代码。它不验证 DirectML 质量。CI 对全部 test_*.py 执行发现，独立的 check_* 及真实照片验收留在本机。
+
+## 定位检查失败
+
+`[Worker]` 检查拼接内核，`[Edge]` 检查浏览器导入，`[Regression]` 运行单元与集成测试。任一阶段失败会中止后续步骤。回归阶段也会拒绝跳过、未执行完或空的测试集。
+
+依赖安装完成后可在精修目录单独复查。第一行仅运行回归，第二行覆盖内核、Edge 与回归。
+
+~~~powershell
+& .\local\env\checks\Scripts\python.exe -I -B -X utf8 tools/run_suite.py
+& .\local\env\checks\Scripts\python.exe -I -B -X utf8 tools/verify.py
+~~~
