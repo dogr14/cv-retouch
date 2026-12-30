@@ -8,6 +8,14 @@
 
 [M6.8 自适应试修指南](docs/portrait-m68.md) · [原片、全均衡与自适应对照](local/projects/20261230-M68-compare-02/work/index.html) · [M6.7 固定配方](docs/portrait-m67.md) · [M6.6.7 分阶段审片](local/projects/20261230-M667-review-02/work/index.html) · [下一步开发计划](next/README.md)
 
+## 开发者入口
+
+在干净的 Windows 副本中，按[测试指南](TESTING.md)运行 `.\tools\check.ps1`。仅使用工作台可直接按下方步骤安装。
+
+[架构](ARCHITECTURE.md) · [开发约定](CONTRIBUTING.md) · [版本变化](CHANGELOG.md) · [发布与回退](RELEASING.md)
+
+本文和历史文档中指向 local/ 的截图、日志及对照页仅在生成它们的本机可用，首次安装无需这些材料。
+
 ## 首次配置
 
 在 Windows 上准备 64 位 Python 3.12，打开 PowerShell 并进入 `cv-retouch`。下文所有命令都在此目录运行。已有可用环境时可以直接跳到[启动工作台](#启动工作台)。
