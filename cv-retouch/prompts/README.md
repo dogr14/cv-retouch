@@ -20,6 +20,7 @@
 | M6.6.3 | [眼下与法令纹淡化](portrait_m663.md) | [relief_m663.py](../examples/relief_m663.py) | [阴影与保护区](../tests/test_relief_m663.py) |
 | M6.6.4 | [面部明暗塑形](portrait_m664.md) | [sculpt_m664.py](../examples/sculpt_m664.py) | [光向与力度](../tests/test_sculpt_m664.py) |
 | M6.6.5 | [局部肤色均匀化](portrait_m665.md) | [chroma_m665.py](../examples/chroma_m665.py) | [偏色与亮度](../tests/test_chroma_m665.py) |
+| M6.6.6 | [光影与脸颈协调](portrait_m666.md) | [finish_m666.py](../examples/finish_m666.py) | [纹理与颈部采样](../tests/test_finish_m666.py) |
 
 ## 查找其他任务书
 
