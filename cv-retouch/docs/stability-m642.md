@@ -6,12 +6,12 @@
 
 使用项目 Windows 虚拟环境、已安装的 changzhao SDK、OpenCV FaceDetectorYN 和 RTX 2060。模型安装脚本从 [OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) 下载 YuNet 2023mar 权重和 MIT 许可证，已有文件保留。权重的 SHA-256 在安装和检测时核对。照片与标注仅在本地处理。
 
-在 cv-retouch 目录执行。批处理要求保留 M6.4.1 工程及其原始输入路径。相册变量指向本次使用的 JPEG 目录。生成新工程并保留任务副本。独立重放仍依赖对应模型、引擎和解释器。
+在 cv-retouch 目录执行。批处理需要通过验收的 M6.4.1 工程及其 32 个不同的原始输入。将 `$base` 改为本机基准工程路径，`$album` 改为本地相册路径，其中至少有 12 张内容互异且未出现在基准里的 JPG。相册由使用者单独保管。批处理会生成新工程并保留任务副本。独立重放仍依赖对应模型、引擎和解释器。
 
 ```powershell
 $py = 'local/env/.venv/Scripts/python.exe'
 $base = 'local/projects/20261226-M641-stability-03'
-$album = (Get-ChildItem .. -Directory | Where-Object Name -like '热心失民*').FullName
+$album = 'local/inputs/album'
 & $py -I -B examples/install_yunet_m642.py
 if ($LASTEXITCODE) { throw '模型安装失败' }
 & $py -I -B -m unittest discover -s tests -p 'test_*m642.py' -v

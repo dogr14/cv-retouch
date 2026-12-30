@@ -1,15 +1,33 @@
-# 从漫展场照到 Wallpaper Engine 动态壁纸
+# 雪椿 · 从漫展场照到动态壁纸
 
-用真实 Cosplay 摄影作品制作可无缝循环的桌面壁纸。以 **Blender Python API（bpy）** 为核心，结合计算机视觉、局部扩散重绘和三维动画，尽量保留原片中的五官、神态、妆容与服装质感。
+[仓库首页](../README.md) · [返回人像精修](../cv-retouch/README.md) · [制作工作流](docs/workflow.md) · [协作约定](AGENTS.md)
 
-> 本目录是建模与壁纸工程的根目录，以下命令都在本目录执行。人像精修是独立子项目，入口见 [../cv-retouch/README.md](../cv-retouch/README.md)。
+用 Blender、计算机视觉和局部扩散重绘把 Cosplay 场照制作成循环壁纸，保留原片中的五官、神态、妆容与服装质感。以下命令都在 `wallpaper/` 目录执行。
 
-> **当前版本 · 两幕循环 V0.6**　[1080p 完整循环](05_render/preview/two_act_loop_v06/two_act_loop_v06.mp4)　[720p 轻量循环](05_render/preview/two_act_loop_v06/two_act_loop_v06_720p.mp4)　[4K 成片](05_render/preview/two_act_loop_v06/two_act_loop_v06_4k.mp4)　[Web 壁纸包](06_wallpaper/SnowCamellia_4K.zip)　[同帧对照与播放器](05_render/preview/two_act_loop_v06/review.html)　[制作和验证](docs/two-act-loop-v06.md)。枫林与道场共 480 帧，30 fps，16 秒。保留指定银发人物，重做光影、景深和两处转场的衔接。
->
-> [枫林](05_render/preview/two_act_loop_v06/maples_v06.mp4)　[枫叶遮镜](05_render/preview/two_act_loop_v06/leaf_v06.mp4)　[道场](05_render/preview/two_act_loop_v06/dojo_v06.mp4)　[烛光回石灯](05_render/preview/two_act_loop_v06/return_v06.mp4)
->
-> **工程化工作流**　[说明与命令](docs/workflow.md)　[下一步改进方案](NEXT_STEPS.md)　[协作分工](COLLABORATION.md)　[V0.6 发布定义](workflow/releases/v06.yaml)　[发布清单](05_render/preview/two_act_loop_v06/release.json)　[工作流状态](logs/workflow/v06/state.json)。统一入口 `wf.cmd`；阶段依赖、指纹跳过和校验规则见流程文档。
->
+## 当前版本 · 两幕循环 V0.6
+
+枫林与月下道场各 8 秒，以枫叶遮镜和烛光衔接。全片 480 帧，30 fps，无声循环。Wallpaper Engine 实机播放与资源占用待验证。
+
+| 用途 | 仓库内文件 |
+| --- | --- |
+| 获取壁纸 | [4K Web 壁纸包](06_wallpaper/SnowCamellia_4K.zip) · [预览图](06_wallpaper/SnowCamellia/preview.jpg) · [使用说明](06_wallpaper/README.md) |
+| 了解制作过程 | [两幕制作与验证](docs/two-act-loop-v06.md) · [阶段和命令](docs/workflow.md) · [协作分工](COLLABORATION.md) · [改进计划](NEXT_STEPS.md) |
+| 核对工程状态 | [工作流配置](workflow.yaml) · [V0.6 发布定义](workflow/releases/v06.yaml) · [工作流状态](logs/workflow/v06/state.json) |
+
+<details>
+<summary>本机文件 · V0.6 视频、同帧对照与发布清单</summary>
+
+以下链接依赖本机的 `05_render/` 渲染目录。在 GitHub 上请使用上表中的 Web 壁纸包。
+
+- [1080p 完整循环](05_render/preview/two_act_loop_v06/two_act_loop_v06.mp4) · [720p 轻量循环](05_render/preview/two_act_loop_v06/two_act_loop_v06_720p.mp4) · [4K 成片](05_render/preview/two_act_loop_v06/two_act_loop_v06_4k.mp4)
+- [同帧对照与播放器](05_render/preview/two_act_loop_v06/review.html) · [发布清单](05_render/preview/two_act_loop_v06/release.json)
+- [枫林](05_render/preview/two_act_loop_v06/maples_v06.mp4) · [枫叶遮镜](05_render/preview/two_act_loop_v06/leaf_v06.mp4) · [道场](05_render/preview/two_act_loop_v06/dojo_v06.mp4) · [烛光回石灯](05_render/preview/two_act_loop_v06/return_v06.mp4)
+
+</details>
+
+<details>
+<summary>历史版本 · 两幕循环 V0.3 至 V0.5（视频和场景依赖本机文件）</summary>
+
 > **历史版本 · 两幕循环 V0.5**　[第二幕](05_render/preview/two_act_loop_v05/dojo_v05.mp4)　[16 秒循环](05_render/preview/two_act_loop_v05/two_act_loop_v05.mp4)　[发丝对照](05_render/preview/two_act_loop_v05/review.html)　[制作记录](docs/two-act-loop-v05.md)。第二幕整个角色采用用户指定的清晰银发版本。
 >
 > **历史版本 · 两幕循环 V0.4**　[原片面部适配](05_render/preview/two_act_loop_v04/dojo_original_face.png)　[面部对照](05_render/preview/two_act_loop_v04/review.html)　[第二幕](05_render/preview/two_act_loop_v04/dojo_v04.mp4)　[16 秒循环](05_render/preview/two_act_loop_v04/two_act_loop_v04.mp4)　[制作记录](docs/two-act-loop-v04.md)。静帧用原片面部合成，动画保留原片并适配光照。
@@ -17,11 +35,11 @@
 > **历史版本 · 两幕循环 V0.3**　[石灯回拉 4 秒](05_render/preview/two_act_loop_v03/return_v03.mp4)　[16 秒循环](05_render/preview/two_act_loop_v03/two_act_loop_v03.mp4)　[道场 8 秒](05_render/preview/two_act_loop_v03/dojo_v03.mp4)　[光影对照](05_render/preview/two_act_loop_v03/review.html)　[制作记录](docs/two-act-loop-v03.md)。第一幕单叶遮镜进入道场，第二幕透过烛光接入石灯，退镜对焦枫林人物。第三幕已停用。
 >
 > **工程**　[道场](04_blender/scenes/shot02_moon_v08.blend)　[枫林石灯](04_blender/scenes/shot01_maples_v08.blend)　[提示词](03_diffusion/dojo_return_v03/prompts.md)　[早期退镜修复](docs/two-act-loop-v02.md)。溪水与木桥已弃用。Wallpaper Engine 实机播放待验证。
->
-> **静态修图**　静态 CV 修图 v0.3 支持自动选区、高低频磨皮、区域液化、风格预设、推理缓存与原尺寸导出。常用流程见[场照精修指南](../cv-retouch/docs/studio.md)，可调用 [`$changzhao-retouch`](../cv-retouch/skills/changzhao-retouch/SKILL.md)。细节见[部位修图](../cv-retouch/docs/parts.md)和[基础命令](../cv-retouch/docs/retouch.md)。人像精修的说明、提示词、工具和历史数据全部集中在 [cv-retouch](../cv-retouch/README.md)，与 `wallpaper/` 的建模工程分开。
+
+</details>
 
 <details>
-<summary>历史版本 · 第三幕与三幕循环（已停用）</summary>
+<summary>历史版本 · 第三幕与三幕循环（已停用，媒体文件依赖本机工程）</summary>
 
 > **三幕循环 V0.9 · 反握**　[原图修复](05_render/preview/shot03_gallery_v09/original_edit.png)　[分屏与半速对照](05_render/preview/shot03_gallery_v09/review.html)　[26 秒循环](05_render/preview/shot03_gallery_v09/loop_v09.mp4)　[制作记录](docs/shot03-gallery-v09.md)。第三幕恢复完整柄头，拇指朝镜头压在握姿下缘。
 >
