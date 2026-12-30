@@ -47,6 +47,7 @@ import photo_package
 import portrait_desk
 import preview_cache
 from review_preview import proxy
+from review_storage import ReviewStorage
 from pearl_detail import AXES, validate, np
 from project_paths import ROOT, PROCESSED
 from review_http import FILES as FILES, WEB as WEB, Handler
@@ -174,13 +175,14 @@ class Desk:
         self.items={}
         self.paths={}
         self.db=store/"reviews.sqlite"
+        self.reviews = ReviewStorage(self.db)
         self.tasks=agent_tasks.Tasks(self,proxy)
         self.colors=color_agent.ColorAgent(self,proxy)
         self.timeline=agent_timeline.Timeline(self)
         with closing(sqlite3.connect(self.db)) as con:
             workspaces.initialize(con)
             edit_pipeline.initialize(con)
-            con.execute("CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, payload TEXT NOT NULL)")
+            self.reviews.initialize(con)
             con.execute("CREATE TABLE IF NOT EXISTS masks(rev TEXT PRIMARY KEY, photo TEXT, bits BLOB)")
             con.execute("""CREATE TABLE IF NOT EXISTS selections(
                 rev TEXT PRIMARY KEY,photo TEXT,recipe TEXT,meta TEXT,weights BLOB,created TEXT)""")
@@ -370,9 +372,7 @@ class Desk:
         return scope(registry)
 
     def presets(self):
-        with closing(sqlite3.connect(self.db)) as con:
-            rows=con.execute("SELECT id,name,params,created FROM style_presets ORDER BY rowid DESC")
-            return [dict(id=i,name=n,params=json.loads(p),created=t) for i,n,p,t in rows]
+        return self.reviews.presets()
 
     def save_preset(self,data):
         name=workspaces.label(data.get("name"))
@@ -381,18 +381,14 @@ class Desk:
               all(type(x) is int and 0<=x<=100 for x in params.values()),"请提供完整的十项整数参数")
         values=settings(self.items[data["id"]],params)
         key=uuid.uuid4().hex
-        with closing(sqlite3.connect(self.db)) as con:
-            try:
-                con.execute("INSERT INTO style_presets VALUES(?,?,?,?,?)",
-                            (key,name,name.casefold(),json.dumps(values),now()))
-                con.commit()
-            except sqlite3.IntegrityError:
-                raise ValueError("预设名已存在，请换一个名称") from None
+        try:
+            self.reviews.add_preset(key, name, values, now())
+        except sqlite3.IntegrityError:
+            raise ValueError("预设名已存在，请换一个名称") from None
         return dict(id=key,name=name)
 
     def state(self):
-        with closing(sqlite3.connect(self.db)) as con:
-            events=[json.loads(row[0]) for row in con.execute("SELECT payload FROM events ORDER BY id")]
+        events = self.reviews.events()
         hidden={k for e in self.photos.bin.values() for k in e["ids"]}
         return dict(items=list(self.items.values()),events=[e for e in events if e.get("id") not in hidden],
                     preference=preference(events),registry=self.registry(),project=self.project,trash=self.photos.listing())
@@ -611,9 +607,7 @@ class Desk:
         self.exclusion(data)
         event=dict(id=item["id"],sha256=item["sha256"],name=item["name"],choice=choice,mask=data.get("mask",""),
                    A=a,B=b,time=now(),engine=m14.VERSION)
-        with closing(sqlite3.connect(self.db)) as con:
-            con.execute("INSERT INTO events(payload) VALUES(?)",(json.dumps(event),))
-            con.commit()
+        self.reviews.append_event(event)
         return self.state()
 
     def search(self,data):
