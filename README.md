@@ -9,7 +9,7 @@
 | 想做什么 | 从这里开始 |
 | --- | --- |
 | 手动修一张场照 | [导入与建工程](cv-retouch/docs/workspaces-m19.md) → [选区](cv-retouch/docs/segmentation-m172.md) → [局部图层](cv-retouch/docs/layers-m22.md) |
-| 改善肤质与面部光影 | [自然磨皮](cv-retouch/docs/portrait-m66.md) · [局部祛瑕](cv-retouch/docs/portrait-m662.md) · [眼下淡化](cv-retouch/docs/portrait-m663.md) · [明暗塑形](cv-retouch/docs/portrait-m664.md) |
+| 改善肤质与面部光影 | [自然磨皮](cv-retouch/docs/portrait-m66.md) · [局部祛瑕](cv-retouch/docs/portrait-m662.md) · [眼下淡化](cv-retouch/docs/portrait-m663.md) · [明暗塑形](cv-retouch/docs/portrait-m664.md) · [局部肤色](cv-retouch/docs/portrait-m665.md) |
 | 跟随参考图调色 | [参考图匹配](cv-retouch/docs/sdk-match.md) → [调整配方](cv-retouch/docs/sdk-grade.md) |
 | 检查和导出成片 | [RAW 显影](cv-retouch/docs/media-io-m43.md) · [16 位与广色域](cv-retouch/docs/working-color-m45.md) · [导出前打样](cv-retouch/docs/delivery-proof-m46.md) |
 
@@ -22,6 +22,8 @@
 控制台显示 `READY` 后会打开本机审片页。保留窗口，结束时按 `Ctrl+C`。
 
 ## 最近的算法试验
+
+**M6.6.5 局部肤色均匀化** 对照同一张脸附近的肤色，减轻小范围偏红、偏黄。22 条可处理记录中，均衡档调整了 12 条，每个通道最多改动 2 级，其余 10 条沿用上版结果。正常观看时变化很轻。[查看适用范围](cv-retouch/docs/portrait-m665.md) · [查看算法](cv-retouch/examples/chroma_m665.py)
 
 **M6.6.4 面部明暗塑形** 根据原片光向轻提受光面，压低脸颊外侧的阴影。它通过独立脚本生成候选，工作台的默认处理保持不变。
 

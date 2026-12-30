@@ -19,6 +19,7 @@
 | M6.6.2 | [局部祛瑕与肤色修复](portrait_m662.md) | [spots_m662.py](../examples/spots_m662.py) | [点位与修补](../tests/test_spots_m662.py) |
 | M6.6.3 | [眼下与法令纹淡化](portrait_m663.md) | [relief_m663.py](../examples/relief_m663.py) | [阴影与保护区](../tests/test_relief_m663.py) |
 | M6.6.4 | [面部明暗塑形](portrait_m664.md) | [sculpt_m664.py](../examples/sculpt_m664.py) | [光向与力度](../tests/test_sculpt_m664.py) |
+| M6.6.5 | [局部肤色均匀化](portrait_m665.md) | [chroma_m665.py](../examples/chroma_m665.py) | [偏色与亮度](../tests/test_chroma_m665.py) |
 
 ## 查找其他任务书
 

@@ -50,6 +50,7 @@ $py = '.\local\env\.venv\Scripts\python.exe'
 | --- | --- |
 | 磨皮与明暗调整 | [自然磨皮](docs/portrait-m66.md) · [小脸提亮](docs/portrait-m661.md) · [眼下与法令纹](docs/portrait-m663.md) · [面部塑形](docs/portrait-m664.md) |
 | 检查和修补局部瑕疵 | [疑点复核](docs/skin-m651.md) · [人工选点与肤色修复](docs/portrait-m662.md) |
+| 减轻局部偏红或偏黄 | [在明暗塑形后均匀肤色](docs/portrait-m665.md) |
 | 手动控制部位与轮廓 | [按部位选区和液化](docs/parts.md) · [下颌曲线](docs/agent-jaw-m52.md) |
 | 调色与风格匹配 | [Python 调色](docs/sdk-grade.md) · [滤镜与 LUT](docs/open-filters.md) · [参考图调色](docs/sdk-match.md) |
 | 通过 Agent 操作 | [本地 Skill](skills/changzhao-retouch/SKILL.md) · [中文指令示例](prompts/retouch_by_chat.md) · [对话试修设计稿](docs/chat-retouch-m653.md) |

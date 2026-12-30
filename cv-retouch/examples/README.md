@@ -25,6 +25,7 @@ $photo = '.\local\inputs\portrait.jpg'
 | [局部祛瑕](../docs/portrait-m662.md) | [batch_m662.py](batch_m662.py) | M6.6.1 工程，先预览再选点 | [逐点检查](audit_m662.py) |
 | [眼下与法令纹淡化](../docs/portrait-m663.md) | [batch_m663.py](batch_m663.py) | M6.6.1 工程 | [区域检查](audit_m663.py) |
 | [面部明暗塑形](../docs/portrait-m664.md) | [batch_m664.py](batch_m664.py) | M6.6.3 工程 | [逐像素检查](audit_m664.py) |
+| [局部肤色均匀化](../docs/portrait-m665.md) | [batch_m665.py](batch_m665.py) | M6.6.4 工程 | [色差与亮度检查](audit_m665.py) |
 
 除局部祛瑕外，上表各入口支持 `--input` 从单张照片开始，或用 `--previous` 指向对应的上游工程。M6.6.2 和 M6.6.3 都基于 M6.6.1，分开执行。M6.6.2 用位置参数接收工程路径，指定审片轮次、点位和强度后才会尝试修补。
 
