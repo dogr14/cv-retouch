@@ -12,6 +12,25 @@ STATES = {'candidate':'候选', 'unchanged':'沿用原片', 'failed':'失败，�
           'skip_mesh':'关键点不可靠', 'skip_mask':'蒙版不可靠'}
 
 
+def explanation(decision):
+    m = decision['measurements']
+    reason = escape(decision['reason'])
+    if not m:
+        return f'<p>{reason}，未执行自动处理。</p>'
+    info = [('眼距', 'eye_px'), ('皮肤亮度中位数', 'y50'), ('亮度低分位', 'y10'),
+            ('亮度高分位', 'y90'), ('亮部 P97', 'y97'), ('纹理', 'texture'),
+            ('色差', 'color_spread'), ('色素保护占比', 'pigment_ratio'),
+            ('两侧亮度差', 'side_y'), ('两侧色差', 'side_color'),
+            ('检测得分', 'detector'), ('定位得分', 'pose'), ('锚点误差比', 'anchor_ratio'),
+            ('网格检出值', 'presence'), ('可用面积比', 'usable')]
+    measures = '　'.join(f'{label} {m[k]:.3g}' if m[k] is not None else label+' 未知'
+                         for label,k in info)
+    lines = [f'<p>{reason}</p><details><summary>查看决策依据</summary><p>{measures}</p>']
+    for k, level in decision['recipe']['steps'].items():
+        lines.append(f'<div>{LABELS[k]} · {LEVELS[level]}　{escape(decision["reasons"][k])}</div>')
+    return ''.join(lines)+'</details>'
+
+
 def publish(work, index):
     def render(number, record):
         state = record['state']
@@ -38,7 +57,11 @@ def publish(work, index):
             for s in report['trace']:
                 body += f'<div>{LABELS[s["stage"]]} · {LEVELS[s["level"]]}　{s["changed"]:,} px</div>'
             body += '</details>'
+        if 'decision' in record:
+            body += explanation(record['decision'])
         nav = ''.join(f'<a href="{root}{target}">{label}</a>' for target, label in links)
+        if 'decision' in record:
+            nav += f'<a href="protection/{number:03}/recipe.json">本图配方</a>'
         who = report['subject'] or '未定'
         return f'<article><h2>{number:03}　{name} · 人物 {who} · {status}</h2>{body}<nav>{nav}</nav></article>'
 
@@ -57,7 +80,11 @@ a{color:#a8e4ce;text-underline-offset:4px}nav{display:flex;gap:14px;flex-wrap:wr
 summary{cursor:pointer}details,p{color:#bbc5c9;margin:12px 0}
 </style><h1>镜序　/　M6.7 统一试修</h1>"""
     html += f'<p>{len(cards)} 条记录 · {count} 个候选　左为原片，右为试修。编号对应工程行号。</p>'
-    html += '<p><a href="recipe.json">配方</a>　<a href="evaluation.json">批量报告</a></p>'
+    adaptive = index.get('version') == 'M6.8'
+    if adaptive:
+        html = html.replace('M6.7 统一试修', 'M6.8 自适应试修').replace('镜序 · 统一试修', '镜序 · 自适应试修')
+    label = '策略版本' if adaptive else '配方'
+    html += f'<p><a href="recipe.json">{label}</a>　<a href="evaluation.json">批量报告</a></p>'
     html += '<main>'+''.join(render(i, row) for i, row in ordered)+'</main></html>'
     with (work/'index.html').open('x', encoding='utf8') as f:
         f.write(html)

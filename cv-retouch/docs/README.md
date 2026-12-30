@@ -8,6 +8,7 @@
 
 ## M6 人像精修与审片
 
+- **M6.8 自适应试修**　[操作与实测](portrait-m68.md) · [逐图决策](../src/changzhao/portrait/adaptive.py) · [同图同人对照](../src/changzhao/portrait/compare.py)
 - **M6.7 统一人像试修**　[单图、批处理与重放](portrait-m67.md) · [试修配方](../config/portrait_m67_trial.json) · [处理管线](../src/changzhao/portrait/pipeline.py)
 - **M6.6.7 固定样本与分阶段审片**　[生成与评分](portrait-m667.md) · [首轮评测](../next/evaluation-m667.md)
 - **M6.6.6 面部光影与脸颈协调（试验）**　[采样复核与实测](portrait-m666.md) · [单图与批量试修](../examples/batch_m666.py) · [一致性检查](../examples/compare_m666.py)

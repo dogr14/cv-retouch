@@ -4,7 +4,7 @@
 
 用 [NumPy、OpenCV 和 Pillow](requirements.txt) 处理静态照片，使用 ONNX Runtime DirectML 做本地模型推理。手动修图从「镜序」工作台开始，自动试修和复测使用独立脚本。两种方式均保留原片。
 
-[M6.7 统一试修指南](docs/portrait-m67.md) · [本机批量审片页](local/projects/20261230-M67-portrait-05/work/index.html) · [M6.6.7 分阶段审片](local/projects/20261230-M667-review-02/work/index.html) · [下一步开发计划](next/README.md)
+[M6.8 自适应试修指南](docs/portrait-m68.md) · [原片、全均衡与自适应对照](local/projects/20261230-M68-compare-02/work/index.html) · [M6.7 固定配方](docs/portrait-m67.md) · [M6.6.7 分阶段审片](local/projects/20261230-M667-review-02/work/index.html) · [下一步开发计划](next/README.md)
 
 ## 首次配置
 
@@ -50,6 +50,7 @@ $py = '.\local\env\.venv\Scripts\python.exe'
 
 | 任务 | 操作指南 |
 | --- | --- |
+| 按人物选择处理步骤与强度 | [自适应批量试修](docs/portrait-m68.md) · [查看逐图配方与跳过原因](local/projects/20261230-M68-adaptive/work/index.html) |
 | 磨皮与明暗调整 | [自然磨皮](docs/portrait-m66.md) · [小脸提亮](docs/portrait-m661.md) · [眼下与法令纹](docs/portrait-m663.md) · [面部塑形](docs/portrait-m664.md) |
 | 检查和修补局部瑕疵 | [疑点复核](docs/skin-m651.md) · [人工选点与肤色修复](docs/portrait-m662.md) |
 | 减轻局部偏红或偏黄 | [在明暗塑形后均匀肤色](docs/portrait-m665.md) |
