@@ -1,0 +1,31 @@
+name: CV Retouch
+on:
+  push:
+    paths:
+      - 'cv-retouch/**'
+      - '.github/workflows/cv-retouch.yml'
+  pull_request:
+    paths:
+      - 'cv-retouch/**'
+      - '.github/workflows/cv-retouch.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: cv-retouch
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: .\tools\check.ps1
