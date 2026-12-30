@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:">
+<title>镜序 · 分阶段审片</title>
+<link rel="stylesheet" href="review.css">
+<header><h1>镜序 <small> / 分阶段审片　M6.6.7</small></h1>
+<span id="progress"></span><span id="save"></span>
+<button id="import">导入评分</button><input type="file" id="upload" accept=".json" hidden>
+<button id="export">导出评分与报告</button><button class="accent" id="summary">场景统计</button></header>
+<main>
+<section>
+<nav><select id="filter" aria-label="筛选"></select><button id="prev" aria-label="上一张">←</button>
+<select id="picker" aria-label="选人记录"></select><button id="next" aria-label="下一张">→</button></nav>
+<p id="meta"></p>
+<div class="tools"><select id="stage" aria-label="处理阶段"></select>
+<select id="level" aria-label="强度"></select>
+<button id="fit">整图</button><button id="face">面部</button><button id="native">100%</button>
+<button id="minus">−</button><button id="plus">＋</button>
+<label><input type="checkbox" id="mask">本步改动</label></div>
+<div id="pair">
+<figure><figcaption><select id="base" aria-label="对照基准"></select></figcaption><canvas id="left"></canvas></figure>
+<figure><figcaption id="caption"></figcaption><canvas id="right"></canvas></figure>
+</div>
+<p id="info" role="status"></p>
+<div id="strip" aria-label="按阶段选择右图"></div>
+<div class="tools"><button id="subjects">查看选人</button><button id="neck">查看脸颈采样</button>
+<span id="reason"></span></div>
+<p>拖动或滚轮同步查看两侧。橙色标记当前步骤与实际基准的差异。100% 按屏幕物理像素显示。</p>
+</section>
+<aside>
+<h2>交付选择</h2>
+<label>整图首选<select id="pick"></select></label>
+<h2 id="target"></h2>
+<form id="rating">
+<label>本步对实际基准的效果<select id="verdict"></select></label>
+<div id="scores"></div>
+<p>身份、妆容按保留程度评分，5 为完整保留。其余相对基准，3 为相当，5 为明显改善。</p>
+<fieldset id="flags"><legend>直接判为不合格</legend></fieldset>
+<label>建议力度<select id="suggest"></select></label>
+<label>改善、缺陷与位置<textarea id="notes" rows="3" maxlength="1500"></textarea></label>
+<strong id="total"></strong>
+</form>
+<p>评分只存于当前浏览器。请导出 JSON 留存，清理浏览器数据可能丢失草稿。不会修改工作台偏好或成片。</p>
+</aside>
+</main>
+<dialog><button id="close">关闭</button><h2 id="title"></h2><div id="detail"></div></dialog>
+<script src="data.js"></script><script src="review.js"></script>
+</html>

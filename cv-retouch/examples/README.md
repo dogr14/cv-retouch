@@ -32,6 +32,8 @@ $photo = '.\local\inputs\portrait.jpg'
 
 ## 其他入口
 
+对同一批人像做[分阶段审片](../docs/portrait-m667.md)时，使用 [review_m667.py](review_m667.py) 打包已通过验收的 M6.6.6 工程，再用 [audit_m667.py](audit_m667.py) 复核原片、面部裁片和改动蒙版。
+
 - **先检查人物和保护区**　[单图定位](single_m643.py) · [批量复测](batch_m643.py) · [操作说明](../docs/protection-m643.md)
 - **复核皮肤疑点**　[疑点预览](spot_review_m651.py) · [人工选点](select_m652.py) · [审片方法](../docs/selective-m652.md)
 - **编写 Python 任务**　[生成预览](agent_preview.py) · [图像感知](agent_perception.py) · [局部调色](agent_grade.py) · [匹配参考图](agent_match.py)

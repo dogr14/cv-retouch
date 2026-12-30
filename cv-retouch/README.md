@@ -4,6 +4,8 @@
 
 用 [NumPy、OpenCV 和 Pillow](requirements.txt) 处理静态照片，使用 ONNX Runtime DirectML 做本地模型推理。手动修图从「镜序」工作台开始，自动试修和复测使用独立脚本。两种方式均保留原片。
 
+[本机分阶段审片页](local/projects/20261230-M667-review-02/work/index.html) · [M6.6.7 首轮评测](next/evaluation-m667.md) · [下一步开发计划](next/README.md)
+
 ## 首次配置
 
 在 Windows 上准备 64 位 Python 3.12，打开 PowerShell 并进入 `cv-retouch`。下文所有命令都在此目录运行。已有可用环境时可以直接跳到[启动工作台](#启动工作台)。
@@ -51,6 +53,7 @@ $py = '.\local\env\.venv\Scripts\python.exe'
 | 磨皮与明暗调整 | [自然磨皮](docs/portrait-m66.md) · [小脸提亮](docs/portrait-m661.md) · [眼下与法令纹](docs/portrait-m663.md) · [面部塑形](docs/portrait-m664.md) |
 | 检查和修补局部瑕疵 | [疑点复核](docs/skin-m651.md) · [人工选点与肤色修复](docs/portrait-m662.md) |
 | 减轻局部偏红或偏黄 | [在明暗塑形后均匀肤色](docs/portrait-m665.md) |
+| 调整光影与检查脸颈色差 | [采样与验证](docs/portrait-m666.md) · [分阶段对照与评分](docs/portrait-m667.md) |
 | 手动控制部位与轮廓 | [按部位选区和液化](docs/parts.md) · [下颌曲线](docs/agent-jaw-m52.md) |
 | 调色与风格匹配 | [Python 调色](docs/sdk-grade.md) · [滤镜与 LUT](docs/open-filters.md) · [参考图调色](docs/sdk-match.md) |
 | 通过 Agent 操作 | [本地 Skill](skills/changzhao-retouch/SKILL.md) · [中文指令示例](prompts/retouch_by_chat.md) · [对话试修设计稿](docs/chat-retouch-m653.md) |

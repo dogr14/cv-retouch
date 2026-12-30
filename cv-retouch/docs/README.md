@@ -8,8 +8,8 @@
 
 ## M6 人像精修与审片
 
+- **M6.6.7 固定样本与分阶段审片**　[生成与评分](portrait-m667.md) · [首轮评测](../next/evaluation-m667.md)
 - **M6.6.6 面部光影与脸颈协调（试验）**　[采样复核与实测](portrait-m666.md) · [单图与批量试修](../examples/batch_m666.py) · [一致性检查](../examples/compare_m666.py)
-
 - **M6.6.5 局部肤色均匀化（试验）**　[局部偏色与实测](portrait-m665.md) · [英文开发提示词](../prompts/portrait_m665.md) · [单图与批量试修](../examples/batch_m665.py)
 - **M6.6.4 面部明暗塑形（试验）**　[效果对照与实测](portrait-m664.md) · [英文开发提示词](../prompts/portrait_m664.md) · [单图与批量试修](../examples/batch_m664.py)
 - **M6.6.3 眼下与法令纹阴影淡化（试验）**　[原尺寸对照与实测](portrait-m663.md) · [英文开发提示词](../prompts/portrait_m663.md) · [单图与批量试修](../examples/batch_m663.py)
