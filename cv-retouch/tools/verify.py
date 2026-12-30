@@ -1,9 +1,8 @@
-"""Execute every discovered unit test and exercise a temporary loopback workspace."""
+"""Check the assembled worker, browser and full suite in that order."""
 import subprocess
 import sys
 import tempfile
 import threading
-import unittest
 from pathlib import Path
 
 from unittest.mock import patch
@@ -54,13 +53,13 @@ def smoke():
 if __name__ == "__main__":
     if not changzhao.tools():
         raise SystemExit("Empty SDK")
+    print("[Worker] Checking assembled source", flush=True)
     from changzhao.portrait.pipeline import assemble
     subprocess.run([sys.executable, "-m", "ruff", "check", "--select", "F821", "-"],
                    input=assemble().encode("utf8"), check=True)
-    suite = unittest.defaultTestLoader.discover("tests")
-    if not suite.countTestCases():
-        raise SystemExit("Empty test discovery")
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.skipped:
-        raise SystemExit("Unexpected failure or skip")
+    print("[Edge] Importing a synthetic photo", flush=True)
     smoke()
+    print("[Regression] Starting isolated test discovery", flush=True)
+    suite = Path(__file__).with_name("run_suite.py")
+    result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(suite)])
+    raise SystemExit(result.returncode)
