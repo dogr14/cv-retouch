@@ -10,6 +10,8 @@
 
 ## 工程治理
 
+[第二轮英文任务书](engineering_hardening_2.md) · 工作台 HTTP 分层、导入兼容与检查顺序。
+
 [Engineering Hardening 英文任务书](engineering_hardening.md) · [执行顺序与验收安排](../next/README.md)。用于 M6.9 之后的环境复现、自动化检查、模块整理与发布演练。
 
 ## 开发精修算法
