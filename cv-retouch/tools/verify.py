@@ -11,7 +11,9 @@ import numpy as np
 import changzhao
 from PIL import Image
 
-import review_web as web
+from changzhao import workbench as web
+import style_m13
+import portrait_masks
 from pearl_core import BODY, FACE
 
 
@@ -22,11 +24,11 @@ def synthetic_inference(image, gpu, *, fine=True):
     ids[:, 900:] = 4
     points = np.tile([.5, .4], (68, 1))
     points[[0, 16, 36, 39, 42, 45]] = [[.2, .4], [.8, .4], [.3, .35], [.42, .35], [.58, .35], [.7, .35]]
-    maps = web.m13.local_maps(ids, np.full_like(ids, 255), points, "detail")
-    return maps, points.tolist(), "detail", {"segmentation": web.portrait_masks.VERSION}
+    maps = style_m13.local_maps(ids, np.full_like(ids, 255), points, "detail")
+    return maps, points.tolist(), "detail", {"segmentation": portrait_masks.VERSION}
 
 
-@patch.object(web.m13, "infer", synthetic_inference)
+@patch.object(style_m13, "infer", synthetic_inference)
 def smoke():
     with tempfile.TemporaryDirectory() as folder, web.bind_server(0, True) as server:
         root = Path(folder)
