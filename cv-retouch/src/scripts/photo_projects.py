@@ -157,7 +157,8 @@ class Projects:
         latest=[desk.pipeline(k).read() for k in ids]
         layers=sum(len(row["steps"].get("layers",[])) for row in latest if row)
         records.update(runs=runs,exports=len(exports),layers=layers)
-        busy=bool(live or getattr(desk.timeline,"executing",None) in ids or
+        busy=bool(live or any(k in desk.portraits.running for k in ids)
+                  or getattr(desk.timeline,"executing",None) in ids or
                   any(t.key in ids for t in desk.tasks.live.values()))
         result=dict(id=root,name=desk.items[root]["name"],sha256=sha,ids=ids,recipes=recipes,
                     original_bytes=source.stat().st_size,

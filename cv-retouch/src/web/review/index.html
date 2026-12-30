@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>title</title>
+<title>镜序 · 人像精修</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/desk.css">
 <link rel="stylesheet" href="/explorer.css">
 <link rel="stylesheet" href="/documents.css">
@@ -13,6 +13,8 @@
 <script defer src="/desk.js"></script>
 <link rel="stylesheet" href="/agent-links.css">
 <script defer src="/agent-links.js"></script>
+<link rel="stylesheet" href="/portrait.css">
+<script defer src="/portrait.js"></script>
 </head>
 <body>
 <header>
@@ -22,6 +24,8 @@
   <span id="status"><i></i>本地运行</span>
   <button id="import" data-icon="add">导入照片</button><input hidden type="file" id="picker" accept="image/jpeg,image/png,.cvproj" multiple>
   <input hidden type="file" id="packagePicker" accept=".cvproj">
+  <input hidden type="file" id="portraitPicker" accept="image/jpeg,image/png" multiple>
+  <button id="portraitOpen" title="人像试修 · 自适应与固定配方" disabled>人像试修</button>
   <button id="redevelop" hidden disabled>重新显影</button>
   <button id="export" class="primary" data-icon="download" disabled>导出成片</button>
 </header>
@@ -134,5 +138,65 @@
 </aside>
 </main>
 <dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button class="icon" data-icon="close" id="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<dialog id="portraitDesk" aria-labelledby="ptTitle">
+  <div class="ptHead">
+    <strong id="ptTitle">人像试修</strong>
+    <select id="ptPhoto" aria-label="当前照片"></select>
+    <button id="ptImport">原色导入</button>
+    <div class="grow"></div>
+    <button id="ptBatch">批量导出</button>
+    <button id="ptClose" class="icon" data-icon="close" aria-label="关闭人像试修"></button>
+  </div>
+  <div class="ptBody">
+    <div class="ptProof">
+      <div id="ptFrames">
+        <div><canvas id="ptLeft" aria-label="原片"></canvas><span>原片</span></div>
+        <div><canvas id="ptRight" aria-label="试修对照"></canvas><span id="ptLabel">原片</span></div>
+        <img id="ptPeople" alt="原图中的人物编号" hidden>
+      </div>
+      <div class="ptBar">
+        <button id="ptFit">全图</button><button id="ptFace">面部</button>
+        <button id="ptMinus" aria-label="缩小">−</button><button id="ptZoom" title="原尺寸">100%</button><button id="ptPlus" aria-label="放大">＋</button>
+        <div class="grow"></div><button id="ptFinal">完整效果</button>
+        <button id="ptSubjects">查看选人</button>
+      </div>
+      <div id="ptStatus" role="status"></div>
+    </div>
+    <div id="ptControls">
+      <div class="ptBlock">
+        <label>目标人物<select id="ptSubject"></select></label>
+        <label>试修方式<select id="ptMode"></select></label>
+        <button id="ptStart" class="primary">一键试修</button>
+        <small id="ptHint">以原片独立试修，不叠加手动图层。</small>
+        <progress id="ptProgress" hidden></progress>
+      </div>
+      <div class="ptBlock">
+        <div class="ptLine"><b>处理步骤</b><small>点步骤查看累计效果</small></div>
+        <div id="ptStages"></div>
+        <details id="ptBasis"><summary>查看决策依据</summary><div></div></details>
+      </div>
+      <details class="ptBlock" id="ptLocal">
+        <summary>局部减弱 <span id="ptCount"></span></summary>
+        <small>开启后点右图，减弱圆内的试修效果。边缘柔和过渡。</small>
+        <label>半径<input id="ptRadius" type="range" min="2" max="300" value="32"><output></output></label>
+        <label>减弱<input id="ptAmount" type="range" min="5" step="5" max="100" value="70"><output></output></label>
+        <div class="ptLine"><button id="ptBrush" aria-pressed="false">放置圆点</button><button id="ptUndo">撤销点位</button></div>
+      </details>
+      <div class="ptBlock">
+        <label>试修历史<select id="ptHistory"></select></label>
+        <div class="ptLine"><button id="ptRestore">恢复此版</button><button id="ptReset">回到原片</button></div>
+        <button id="ptConfirm" class="primary">确认当前候选</button>
+        <div class="ptLine"><input id="ptName" placeholder="配方名称" aria-label="配方名称" maxlength="48"><button id="ptSave">保存配方</button></div>
+        <small>仅保存六步力度。局部点位、祛瑕和颈部授权不随配方迁移。</small>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="ptDelivery" aria-labelledby="ptDeliveryTitle">
+  <div class="ptLine"><strong id="ptDeliveryTitle">批量导出 · 已确认版本</strong><button id="ptDone">关闭</button></div>
+  <p>仅导出勾选版本的原尺寸 PNG。每张照片在工程内单独保留导出记录。</p>
+  <div id="ptQueue"></div><p id="ptReport" role="status"></p>
+  <div class="ptLine"><button id="ptAll">全选</button><button class="primary" id="ptExport" disabled>导出所选</button></div>
+</dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>

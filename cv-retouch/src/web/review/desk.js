@@ -514,6 +514,7 @@ $('help').onclick=()=>{
  dialog('快捷键',...rows);
 };
 window.onkeydown=e=>{
+ if($('portraitDesk').open||$('ptDelivery').open)return;
  if(e.target.closest('#docPane,.docStrip')||e.target.tagName==='TEXTAREA')return;
  if(!$('modal').open&&(e.ctrlKey||e.metaKey)&&!e.altKey&&
     (e.target.tagName!=='INPUT'||e.target.type==='range')&&['KeyZ','KeyY'].includes(e.code)){
@@ -835,8 +836,9 @@ $('redevelop').onclick=async()=>{
  finally{setBusy(false);}
 };
 $('import').onclick=()=>$('picker').click();
-$('packagePicker').onchange=$('picker').onchange=async event=>{
+$('portraitPicker').onchange=$('packagePicker').onchange=$('picker').onchange=async event=>{
  const input=event.target,files=Array.from(input.files);input.value='';
+ const portrait=input.id==='portraitPicker';
  if(!files.length||busy||!editor.canLeave())return;
  setBusy(true);let errors=[];
  for(const [i,f] of files.entries()){
@@ -844,7 +846,7 @@ $('packagePicker').onchange=$('picker').onchange=async event=>{
   try{
    const pack=/\.cvproj$/i.test(f.name);
    if(f.size>(pack?2048:state.registry.io.limits.bytes/1048576)*1024*1024)throw Error(pack?'工程包超过 2 GiB':'文件超过 256 MiB');
-   let result=await request(pack?'package':'import',null,f);
+   let result=await request(pack?'package':portrait?'portrait/import':'import',null,f);
    if(result.draft){
     $('toast').hidden=true;
     result=await developDialog(result);
@@ -854,6 +856,7 @@ $('packagePicker').onchange=$('picker').onchange=async event=>{
   }catch(e){errors.push(f.name+' · '+e.message);}
  }
  setBusy(false);toast(errors.length?errors.join(' / '):'照片已就绪',errors.length?9000:2500);
+ if(portrait&&item&&errors.length<files.length)$('portraitOpen').click();
 };
 function emptyPhotos(){
  ++serial;clearPreview();item=null;assets=null;versions=null;
@@ -873,7 +876,7 @@ function emptyPhotos(){
   state=await request('state');
   $('projects').disabled=false;$('projectName').textContent=state.project.name;
   $('projects').title=state.project.name+' · 新建或打开工程';
-  document.title='title';
+  document.title='镜序 · 人像精修';
 
   $('picker').accept=[...state.registry.io.imports,'.cvproj'].join(',');
   controls(state.registry);

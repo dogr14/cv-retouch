@@ -309,7 +309,9 @@ function createMaskEditor(options={}){
    const url=URL.createObjectURL(new Blob([JSON.stringify(flow,null,2)],{type:'application/json'}));
    saveLink(url,'pipeline-v'+flow.revision+'.json').click();setTimeout(()=>URL.revokeObjectURL(url),3000);
   };
-  bar.append(action('撤销','undo',{},!flow.undo),action('重做','redo',{},!flow.redo),save);
+  const portrait=el('button','人像试修历史');
+  portrait.onclick=()=>{$('modal').close();$('portraitOpen').click();};
+  bar.append(action('撤销','undo',{},!flow.undo),action('重做','redo',{},!flow.redo),save,portrait);
   for(const kind of ['cv','layers']){
    flow[kind].forEach((node,index)=>{
     if(kind==='cv'&&index===1&&!item.detail)return;
@@ -461,6 +463,7 @@ function createMaskEditor(options={}){
  }
  function update(){
   const lock=saving||working||!assets||busy||previewing();
+  $('portraitOpen').disabled=saving||working||busy||previewing()||dirty||!!stroke||!!agent||Boolean(item&&!assets);
   if(agent)agentUI();
   $('jawEditor').disabled=lock||!assets?.pipeline||!!agent;
   $('addTool').disabled=lock||!local||!!assets?.newer||!!stroke||!bits?.some(Boolean)||pending().length>0||!!agent;

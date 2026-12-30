@@ -11,19 +11,22 @@ from retouch_core import check
 
 
 def initialize(con):
-    con.execute("""CREATE TABLE IF NOT EXISTS edit_steps(
-        photo TEXT, recipe TEXT, rev INTEGER, parent INTEGER, label TEXT,
-        created TEXT, payload TEXT, future TEXT, PRIMARY KEY(photo,recipe,rev))""")
+    for table in ("edit_steps","portrait_steps"):
+        con.execute(f"""CREATE TABLE IF NOT EXISTS {table}(
+            photo TEXT, recipe TEXT, rev INTEGER, parent INTEGER, label TEXT,
+            created TEXT, payload TEXT, future TEXT, PRIMARY KEY(photo,recipe,rev))""")
 
 
-class Pipeline:
+class Revisions:
+    table="edit_steps"
+
     def __init__(self,desk,key):
         self.desk=desk
         self.key=key
         self.scope=(key,desk.selection_recipe(key))
 
     def read(self,rev=None):
-        sql="SELECT rev,parent,payload,future FROM edit_steps WHERE photo=? AND recipe=?"
+        sql=f"SELECT rev,parent,payload,future FROM {self.table} WHERE photo=? AND recipe=?"
         with closing(sqlite3.connect(self.desk.db)) as con:
             if rev is None:
                 row=con.execute(sql+" ORDER BY rev DESC LIMIT 1",self.scope).fetchone()
@@ -37,7 +40,7 @@ class Pipeline:
 
     def history(self):
         with closing(sqlite3.connect(self.desk.db)) as con:
-            rows=con.execute("""SELECT rev,label,created FROM edit_steps
+            rows=con.execute(f"""SELECT rev,label,created FROM {self.table}
                 WHERE photo=? AND recipe=? ORDER BY rev DESC""",self.scope)
             return [dict(revision=i,label=n,created=t) for i,n,t in rows]
 
@@ -52,13 +55,14 @@ class Pipeline:
                 if selection is not None:
                     check(selection[1:3]==self.scope,"selection scope mismatch")
                     con.execute("INSERT OR IGNORE INTO selections VALUES(?,?,?,?,?,?)",selection)
-                con.execute("INSERT INTO edit_steps VALUES(?,?,?,?,?,?,?,?)",
+                con.execute(f"INSERT INTO {self.table} VALUES(?,?,?,?,?,?,?,?)",
                     (*self.scope,rev,parent,label,datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      json.dumps(steps),json.dumps(future or [])))
                 con.commit()
             except sqlite3.IntegrityError:
                 raise ValueError("处理记录已更新，请重新载入") from None
-        self.desk.proofs.close(self.key)
+        if self.table=="edit_steps":
+            self.desk.proofs.close(self.key)
         return self.read(rev)
 
     def current(self,expected):
@@ -66,6 +70,7 @@ class Pipeline:
         check(state and type(expected) is int and state["revision"]==expected,"处理记录已变化，请重新载入照片")
         return state
 
+class Pipeline(Revisions):
     def view(self,state):
         steps=state["steps"]
         params={}

@@ -118,7 +118,7 @@ def approve(doc, report, neck, ids):
 
 
 def run(*, inputs=(), subject=None, previous=None, replay=None, review=None, row=None,
-        recipe=None, inspect_neck=False, neck=False, spots=None, adaptive=False):
+        recipe=None, inspect_neck=False, neck=False, spots=None, adaptive=False, progress=None):
     require(sum(map(bool, (inputs, previous, replay, review))) == 1, 'Choose one input mode')
     require(subject is None or (len(inputs) == 1 and type(subject) is int and subject > 0),
             'Subject applies to one source only')
@@ -178,6 +178,8 @@ def run(*, inputs=(), subject=None, previous=None, replay=None, review=None, row
             else:
                 sample = freeze(old, samples[number-1], f'{number:03}', dest)
             approval, inspect, extra = {}, inspect_neck, {}
+            if progress:
+                progress('正在分析亮度、纹理与妆色' if adaptive else '正在准备固定配方')
             recipe = policy
             if adaptive:
                 require(planner_policy() == policy, 'Planner changed during trial')
@@ -201,6 +203,8 @@ def run(*, inputs=(), subject=None, previous=None, replay=None, review=None, row
             key = digest(ticket)
             check_evidence(source, ticket, key)
             require(digest(script) == worker, 'Worker changed')
+            if progress:
+                progress('正在试修并检查各步改动')
             folder = execute(job, f'portrait{i}', script, source, [str(ticket), key])
             report = verify(folder, ticket, key, worker)
             if replay:

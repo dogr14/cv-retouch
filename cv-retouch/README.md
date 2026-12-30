@@ -2,7 +2,9 @@
 
 [仓库首页](../README.md) · [工作台指南](docs/review-m15.md) · [试修脚本](examples/README.md) · [提示词](prompts/README.md) · [文档与版本索引](docs/README.md)
 
-用 [NumPy、OpenCV 和 Pillow](requirements.txt) 处理静态照片，使用 ONNX Runtime DirectML 做本地模型推理。手动修图从「镜序」工作台开始，自动试修和复测使用独立脚本。两种方式均保留原片。
+用 [NumPy、OpenCV 和 Pillow](requirements.txt) 处理静态照片，使用 ONNX Runtime DirectML 做本地模型推理。镜序工作台支持手动编辑与独立人像试修。自动试修也可通过脚本重放。两种方式均保留原片。
+
+**M6.9 镜序工作台**　[启动镜序](start-review.cmd)，点顶部「人像试修」。可先识别人物，逐步比较原片与候选，再局部减弱、回退或批量导出已确认版本。[操作与验收](docs/portrait-m69.md) · [本机界面截图](local/checks/m69-desk/local-reduce.png) · [英文开发提示词](prompts/portrait_m69.md)
 
 [M6.8 自适应试修指南](docs/portrait-m68.md) · [原片、全均衡与自适应对照](local/projects/20261230-M68-compare-02/work/index.html) · [M6.7 固定配方](docs/portrait-m67.md) · [M6.6.7 分阶段审片](local/projects/20261230-M667-review-02/work/index.html) · [下一步开发计划](next/README.md)
 
@@ -35,6 +37,8 @@ $py = '.\local\env\.venv\Scripts\python.exe'
 ~~~
 
 看到 `READY` 后使用本次打开的审片页。端口占用时启动器会另选端口。结束时在控制台按 `Ctrl+C`。
+
+人像试修从原片开始，支持 8 位 JPEG 和 PNG。空工程可直接点「人像试修」导入。已有照片时，可在试修窗口选择「原色导入」。试修版本使用窗口内的「批量导出」。手动图层仍走以下流程。
 
 1. [建立工程并导入照片](docs/workspaces-m19.md)，在[单图编辑页](docs/workspace-m18.md)选择要处理的照片。
 2. 用[智能选区](docs/segmentation-m172.md)定位目标，检查[蒙版](docs/local-masks-m1611.md)，再叠加[局部图层](docs/layers-m22.md)。

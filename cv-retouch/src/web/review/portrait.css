@@ -1,0 +1,73 @@
+#portraitOpen{color:#afd9ff;background:#234057}
+#portraitOpen:hover{background:#26567a}
+#portraitDesk{width:min(1640px,97vw);height:min(1080px,95dvh);max-width:none;max-height:none;padding:0;
+ background:#202124;border:1px solid #45474d;border-radius:9px;color:#e0e3e7;overflow:hidden}
+#portraitDesk[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#portraitDesk::backdrop{background:#090b0dd9}
+.ptHead,.ptBar,.ptLine,#ptQueue label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ptHead{padding:10px 14px;border-bottom:1px solid #404247;background:#292b30}
+.ptHead strong{font-size:15px;white-space:nowrap;margin-right:8px}
+.ptHead select{max-width:min(40vw,390px)}
+#portraitDesk select,#portraitDesk input:not([type=range]){background:#18191c;color:#e6e8eb;min-width:0;
+ border:1px solid #46494e;padding:5px 7px;border-radius:4px}
+#portraitDesk button,#ptDelivery button{border-radius:4px;min-height:28px}
+#portraitDesk button:not(.primary,.icon){background:#373a40}
+#portraitDesk button:not(.primary):hover:enabled{background:#454b54}
+#portraitDesk button[aria-pressed=true],#portraitDesk .ptLine button[aria-current=true]{color:#bae0ff;background:#154e73}
+.ptBody{display:grid;grid-template-columns:minmax(0,1fr) 312px;min-height:0}
+.ptProof{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:#131416}
+#ptFrames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;gap:2px;background:#3d4147;overflow:hidden}
+#ptFrames>div{position:relative;min-width:0;min-height:0;background:#161719}
+#ptFrames canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#ptFrames canvas:active{cursor:grabbing}
+#ptFrames canvas.paint{cursor:crosshair}
+#ptFrames span{position:absolute;top:12px;left:12px;padding:4px 10px;color:white;border:1px solid #fff2;
+ border-radius:4px;background:#141618cc;font-size:12px;pointer-events:none}
+#ptPeople{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
+.ptBar{padding:9px 12px;gap:5px;border-top:1px solid #35383d}
+#ptZoom{min-width:64px;font:12px var(--mono)}
+#ptStatus{padding:0 14px 10px;color:#b7c5d2;font-size:12px;min-height:26px}
+#ptStatus.error{color:#ffb1a6}
+#ptControls{overflow-y:auto;scrollbar-width:thin;border-left:1px solid #3d4046}
+.ptBlock{padding:13px 15px;border-bottom:1px solid #393c42}
+.ptBlock>*+*{margin-top:8px}
+.ptBlock label{display:flex;align-items:center;gap:9px}
+.ptBlock label select,.ptBlock input{flex:1;min-width:0}
+.ptBlock small,#ptBasis div,#ptDelivery p{display:block;color:#abb4c0;font-size:12px;line-height:1.55}
+#ptControls .primary, #ptProgress{width:100%;height:32px}
+#ptControls summary{cursor:pointer;color:#add6ff}
+#ptProgress{height:5px}
+#ptStages .ptLine{margin:5px 0;gap:5px}
+#ptStages button{flex:1;justify-content:space-between;font-size:12px}
+#ptStages small{font-family:var(--mono);font-size:11px}
+#ptStages select{font-size:12px}
+#ptBasis div{margin-top:7px}
+#ptLocal output{min-width:46px;text-align:right;font:12px var(--mono)}
+#ptDelivery{width:min(520px,94vw);border-radius:8px;padding:18px}
+#ptDelivery p{margin:12px 0}
+#ptQueue label{padding:10px 0;border-bottom:1px solid #ffffff18}
+#ptQueue span{flex:1;overflow-wrap:anywhere}
+#ptQueue a{color:#9dd3ff}
+#ptQueue small{max-width:48%;color:#ffb1a6}
+@media(max-width:900px){
+ .ptBody{grid-template-columns:minmax(0,1fr) 266px}
+ .ptBlock{padding:11px}
+ .ptBar{flex-wrap:wrap}
+ #portraitDesk .ptBar button{padding:3px 5px;font-size:12px}
+}
+@media(max-width:740px){
+ #portraitDesk{height:100dvh;width:100vw;margin:0;border-radius:0}
+ .ptHead{padding:6px;flex-wrap:wrap;gap:4px}
+ .ptHead select{order:5;min-width:100%!important;max-width:100%}
+ .ptBody{grid-template-columns:100%;grid-template-rows:minmax(190px,50%) minmax(0,1fr)}
+ #ptControls{border-top:1px solid #414348}
+ .ptBar{padding:6px;gap:3px}
+ #ptStatus{padding:1px 8px 5px;font-size:11px}
+ #ptFrames span{top:5px;left:5px;padding:2px 5px;font-size:11px}
+ #ptZoom{min-width:44px}
+}
+@media(max-width:500px){
+ header #import svg,header #export svg{display:none}
+ header #portraitOpen,header #import,header #export{font-size:11px;padding-inline:3px}
+ header #projects{max-width:21vw}
+}

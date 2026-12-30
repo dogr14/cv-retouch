@@ -8,6 +8,7 @@
 
 ## M6 人像精修与审片
 
+- **M6.9 镜序工作台**　[从导入到批量导出](portrait-m69.md) · [英文开发提示词](../prompts/portrait_m69.md) · [试修版本与确认](../src/scripts/portrait_desk.py) · [专项测试](../tests/test_portrait_m69.py)
 - **M6.8 自适应试修**　[操作与实测](portrait-m68.md) · [逐图决策](../src/changzhao/portrait/adaptive.py) · [同图同人对照](../src/changzhao/portrait/compare.py)
 - **M6.7 统一人像试修**　[单图、批处理与重放](portrait-m67.md) · [试修配方](../config/portrait_m67_trial.json) · [处理管线](../src/changzhao/portrait/pipeline.py)
 - **M6.6.7 固定样本与分阶段审片**　[生成与评分](portrait-m667.md) · [首轮评测](../next/evaluation-m667.md)

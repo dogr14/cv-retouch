@@ -46,6 +46,7 @@ import agent_timeline
 import workspaces
 import photo_projects
 import photo_package
+import portrait_desk
 import preview_cache
 from pearl_detail import AXES, validate, np
 from project_paths import ROOT, SRC, PROCESSED
@@ -203,6 +204,7 @@ class Desk:
 
         photo_package.recover(self)
         self.photos=photo_projects.Projects(self)
+        self.portraits=portrait_desk.Portraits(self)
         self.cache=preview_cache.PreviewCache(self,prepare)
 
     def add(self,src,prev,recipe,name,*,parent=None,variant=None):
@@ -293,24 +295,34 @@ class Desk:
         return self.add(src,dest/"base",dest/"detail/recipe.json",name.stem+"-精细"+name.suffix,parent=key,
                         variant=item.get("develop_variant"))
 
-    def process(self,src,folder):
+    def process(self,src,folder,*,neutral=False):
         opts=SimpleNamespace(command="apply",input=src,out=folder/"base",gpu="RTX 2060",
                              profile=None,edits=None,full=True,_handoff={})
+        if neutral:
+            opts.edits=folder/"neutral-base.json"
+            write_json(opts.edits,dict.fromkeys(BASE,0))
         base=m13.main(opts)
         check(base["full_written"],"基础版本未通过肤色或剪切检查")
         profile=ROOT/"local/processed/m14-study-02/2692/profile.json"
         opts.out=folder/"detail"
-        opts.profile=profile if not self.prefix and profile.exists() else None
+        opts.profile=profile if not neutral and not self.prefix and profile.exists() else None
+        if neutral:
+            opts.edits=None
+            opts.profile=folder/"neutral-detail.json"
+            write_json(opts.profile,dict(engine=m14.VERSION,base=dict.fromkeys(BASE,0),
+                                         parameters=dict.fromkeys(AXES,0)))
         opts.full=False
-        opts.adapt=True
+        opts.adapt=not neutral
         opts.base=folder/"base/recipe.json"
         result=m14.main(opts)
         check(not result["guards_failed"],"细节参数未通过检查")
 
-    def import_file(self,stream,size,name):
+    def import_file(self,stream,size,name,*,neutral=False):
         check(0<size<=MAX_FILE,"单张照片上限为 256 MiB")
         ext=Path(name).suffix.lower()
         check(ext in source_io.EXT,"该文件格式不支持")
+        if neutral:
+            check(ext in (".jpg",".jpeg",".png"),"人像试修导入支持 JPEG 和 PNG")
         with tempfile.TemporaryDirectory(dir=self.store) as tmp:
             folder=Path(tmp)/"session"
             folder.mkdir()
@@ -327,9 +339,9 @@ class Desk:
                 check(sha[:24] not in self.photos.bin,"这张照片已在回收站")
                 check(sha[:24] not in self.items,"该 RAW 已存在，不会覆盖原显影")
                 return self.drafts.start(src,name,sha)
-            return self.publish_import(src,name)
+            return self.publish_import(src,name,neutral=neutral)
 
-    def publish_import(self,src,name,*,new_version=False):
+    def publish_import(self,src,name,*,new_version=False,neutral=False):
         folder=src.parent
         meta,info=metadata(src)
         variant=meta["develop_sha256"] if new_version else None
@@ -343,7 +355,10 @@ class Desk:
             check("develop_sha256" not in meta,"该 RAW 已存在")
             return key
         write_json(folder/"source_meta.json",{**info,**meta})
-        self.process(src,folder)
+        if neutral:
+            self.process(src,folder,neutral=True)
+        else:
+            self.process(src,folder)
         dest=self.store/"imports"/key
         dest.parent.mkdir(exist_ok=True)
         write_json(folder/"info.json",dict(name=name,file=src.name,develop_variant=variant))
@@ -727,7 +742,7 @@ class Desk:
                 return summary
             return self.finish_export(data["id"],stage,manifest)
 
-    def finish_export(self,photo,stage,manifest):
+    def finish_export(self,photo,stage,manifest,*,portrait_version=None):
         """The only publication path for both fresh renders and verified proofs."""
         key=uuid.uuid4().hex
         dest=self.store/"exports"/key
@@ -738,6 +753,8 @@ class Desk:
             with closing(sqlite3.connect(self.db)) as con:
                 con.execute("INSERT INTO project_exports VALUES(?,?,?,?)",
                             (key,photo,self.selection_recipe(photo),now()))
+                if portrait_version is not None:
+                    con.execute("INSERT INTO portrait_deliveries VALUES(?,?)",(key,portrait_version))
                 con.commit()
         except Exception:
             dest.rename(stage)
@@ -821,6 +838,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(desk.presets())
         if path=="/api/state":
             return self.reply(desk.state())
+        portrait=re.fullmatch(r"/api/portrait/([a-f0-9]{24})/([0-9]{1,9})/([a-z]+)\.png",path)
+        if portrait:
+            try:
+                with desk.lock:
+                    file=desk.portraits.image(portrait[1],int(portrait[2]),portrait[3])
+                return self.serve(file)
+            except (OSError,KeyError,ValueError,sqlite3.Error):
+                return self.reply(dict(error="未找到有效的试修图像"),404)
         package=re.fullmatch(r"/api/package/([a-f0-9]{24})",path)
         if package:
             if self.headers.get("X-Desk")!="1":
@@ -882,7 +907,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get("X-Desk")!="1":
                 return self.reply({},403)
             return self.reply(agent_links.status())
-        if path in ("/agent-links.js","/agent-links.css","/jaw-editor.js") or re.fullmatch(r"/[a-z0-9-]+-color\.svg",path):
+        if path in ("/agent-links.js","/agent-links.css","/jaw-editor.js","/portrait.js","/portrait.css") or re.fullmatch(r"/[a-z0-9-]+-color\.svg",path):
             return self.serve(WEB/path[1:])
         if path in ("/","/desk.js","/desk.css","/masks.js","/explorer.js","/explorer.css","/documents.js","/documents.css"):
             return self.serve(WEB/(path[1:] or "index.html"))
@@ -941,11 +966,14 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=="/api/package":
                 key=photo_package.import_project(desk,self.rfile,n)
                 return self.reply(dict(id=key,state=desk.state()))
-            if self.path=="/api/import":
+            if self.path in ("/api/import","/api/portrait/import"):
                 name=unquote(self.headers.get("X-Name",""))
                 check(0<len(name)<=255 and not re.search(r"[/\\\x00-\x1f]",name),"文件名无效")
                 with desk.lock:
-                    key=desk.import_file(self.rfile,n,name)
+                    if self.path=="/api/portrait/import":
+                        key=desk.import_file(self.rfile,n,name,neutral=True)
+                    else:
+                        key=desk.import_file(self.rfile,n,name)
                     if isinstance(key,dict):
                         return self.reply(key)
                     desk.cache.maintain()
@@ -953,6 +981,10 @@ class Handler(BaseHTTPRequestHandler):
             check(0<n<={"/api/mask":180000,"/api/selections":1410000,"/api/color":196608,
                         "/api/tool-preview":1410000,"/api/notebook":196608,"/api/runs":196608}.get(self.path,8192),"无效请求")
             data=json.loads(self.rfile.read(n))
+            if self.path=="/api/portrait":
+                with desk.lock:
+                    response=desk.portraits.dispatch(data)
+                return self.reply(response)
             action=re.fullmatch(r"/api/develop/(reopen|preview|commit|cancel)",self.path)
             if action:
                 with desk.lock:
@@ -1111,6 +1143,8 @@ class LocalServer(ThreadingHTTPServer):
             scoped=self.projects.get(key)
             if scoped is not None:
                 with scoped.lock,scoped.quick_lock:
+                    if scoped.portraits.running:
+                        raise ValueError("请等待人像试修完成")
                     scoped.tasks.expire()
                     with closing(sqlite3.connect(scoped.timeline.db)) as con:
                         live=con.execute("SELECT coalesce(sum(live),0) FROM runs").fetchone()[0]
@@ -1119,6 +1153,7 @@ class LocalServer(ThreadingHTTPServer):
                                 or getattr(scoped.timeline,"executing",None) is not None):
                             raise ValueError("请先结束 Agent 交接或等待运行完成")
                         scoped.timeline.closed=True
+                        scoped.portraits.closed=True
                         worker=scoped.timeline.worker
                     if worker:
                         worker.join()
