@@ -8,6 +8,7 @@ from threading import Thread
 import unittest
 
 import changzhao  # Register the installed SDK's legacy script imports.
+import review_http
 import review_web as web
 
 
@@ -19,6 +20,8 @@ class TransportTests(unittest.TestCase):
         self.key = "e" * 32
         self.server = web.bind_server(0, False)
         self.addCleanup(self.server.server_close)
+        self.assertIs(self.server.RequestHandlerClass, review_http.Handler)
+        self.assertIs(web.Handler, review_http.Handler)
         self.server.desk = web.Desk(root / "first")
         self.server.projects[self.key] = web.Desk(root / "second", project=self.key, name="第二工程")
         thread = Thread(target=self.server.serve_forever, args=(.05,), daemon=True)
