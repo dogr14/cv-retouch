@@ -5,12 +5,11 @@ import http.client
 import json
 from pathlib import Path
 import sqlite3
-import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 from unittest import TestCase
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # Register legacy scripts through the installed SDK.
 import review_web as web
 
 

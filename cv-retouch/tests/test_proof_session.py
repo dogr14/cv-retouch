@@ -3,11 +3,10 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 import sqlite3
-import sys
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # Register legacy scripts through the installed SDK.
 import export_image
 import raw_develop
 import test_media_io

@@ -1,14 +1,13 @@
 """Agent-only project history, stale writes and composition regression tests."""
 import base64
 from pathlib import Path
-import sys
 import tempfile
 import threading
 import unittest
 from unittest.mock import Mock
 from types import SimpleNamespace
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # Register legacy scripts through the installed SDK.
 import review_web as web
 import local_agent
 import search_agent
