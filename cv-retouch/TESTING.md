@@ -21,3 +21,19 @@ $py = '.\local\env\.venv\Scripts\python.exe'
 核对用例名称和跳过原因。tests/check_* 是按需执行的单独实测，按相应[版本指南](docs/README.md)准备依赖。真实照片、模型和历史任务不得进入托管运行器。
 
 参照 [M6.9 验收](docs/portrait-m69.md)逐案核对 003 待选、017 沿用原片、025/026/029/035/037 候选解码像素。再做局部减弱、确认与撤销、切换工作区、重启、跨图复用和批量导出。记录圆外变化数、导出与批准版本像素差异、偏好变化和缺失样本。证据留在 local/checks。
+
+## 环境更新
+
+运行依赖以 requirements.txt 为准，pyproject.toml 直接读取它并声明开发工具。支持完整源码目录中的可编辑安装。单独复制 SDK 会丢失脚本、配置与重放内核。
+
+在全新 Python 3.12 x64 虚拟环境中执行以下命令以更新锁定版本。先评审传递依赖变化，再在干净副本执行检查。Node 依赖只在 package.json 中维护直接版本。
+
+~~~powershell
+python -m pip install setuptools==84.2.1
+python -m pip install --no-build-isolation -e ".[dev]"
+python -m pip check
+python -m pip freeze --exclude-editable | Set-Content -Encoding ascii requirements-win.lock
+npm.cmd install --package-lock-only --ignore-scripts
+~~~
+
+Ruff 首轮检查语法、未定义引用和典型逻辑错误。历史风格与旧测试里的路径注入按模块逐步清理。portrait/worker.py 的外部符号由流水线拼接提供，额外对拼接后的完整程序执行 F821 检查。

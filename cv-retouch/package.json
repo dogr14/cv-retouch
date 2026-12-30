@@ -1,0 +1,6 @@
+{
+  "name": "cv-retouch-checks",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "devDependencies": { "playwright-core": "1.66.1" }
+}

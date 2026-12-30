@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "changzhao"
+version = "6.9.0.dev0"
+description = "Local portrait retouching SDK for the CV Retouch source checkout"
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[project.optional-dependencies]
+dev = ["ruff==0.17.8", "PyYAML==6.0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["changzhao*"]
+namespaces = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["local"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.ruff.lint.per-file-ignores]
+# verify.py checks F821 after pipeline.assemble supplies the legacy kernels.
+"src/changzhao/portrait/worker.py" = ["F821"]

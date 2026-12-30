@@ -3,7 +3,6 @@ from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
-import sys
 from tempfile import TemporaryDirectory
 import threading
 import time
@@ -13,10 +12,9 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src/scripts'))
+from changzhao.portrait import desk_worker, desk
 import review_web as web
 import portrait_desk as app
-from changzhao.portrait import desk_worker, desk
 from changzhao.portrait.audit import pixels
 from changzhao.run import digest
 
