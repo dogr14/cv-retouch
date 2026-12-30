@@ -48,6 +48,7 @@ import photo_projects
 import photo_package
 import portrait_desk
 import preview_cache
+from review_preview import proxy
 from pearl_detail import AXES, validate, np
 from project_paths import ROOT, SRC, PROCESSED
 
@@ -102,16 +103,6 @@ def local_base(src,path,stamp,values,protection):
     frame.setflags(write=False)
     maps[1].setflags(write=False)
     return frame,maps[1]
-
-
-def proxy(frame,path,limit):
-    im=Image.fromarray(frame)
-    im.thumbnail((limit,limit),Image.Resampling.LANCZOS)
-    if im.mode=="RGBA":
-        canvas=Image.new("RGB",im.size,(105,106,110))
-        canvas.paste(im,mask=im.getchannel("A"))
-        im=canvas
-    im.save(path,format="JPEG",quality=94,subsampling=0)
 
 
 def prepare(folder,source,previous,recipe,name,key):
