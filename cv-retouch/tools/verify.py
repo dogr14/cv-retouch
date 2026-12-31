@@ -62,6 +62,6 @@ if __name__ == "__main__":
     print("[Edge] Importing a synthetic photo", flush=True)
     smoke()
     print("[Regression] Starting isolated test discovery", flush=True)
-    suite = Path(__file__).with_name("run_suite.py")
+    suite = Path(__file__).with_name("coverage_suite.py")
     result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(suite)])
     raise SystemExit(result.returncode)
