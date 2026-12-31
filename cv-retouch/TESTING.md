@@ -36,7 +36,7 @@ python -m pip freeze --exclude-editable | Set-Content -Encoding ascii requiremen
 npm.cmd install --package-lock-only --ignore-scripts
 ~~~
 
-Ruff 首轮检查语法、未定义引用和典型逻辑错误。历史风格与旧测试里的路径注入按模块逐步清理。portrait/worker.py 的外部符号由流水线拼接提供，额外对拼接后的完整程序执行 F821 检查。
+Ruff 首轮检查语法、未定义引用和典型逻辑错误。自动发现的 test_*.py 依赖已安装的 SDK，单独运行的 check_* 仍有旧式路径注册。portrait/worker.py 的外部符号由流水线拼接提供，额外对拼接后的完整程序执行 F821 检查。
 若 python 未指向 3.12，请传入 `-Python` 和解释器完整路径。检查环境独立放在 local/env/checks，工作台启动器仍使用 local/env/.venv。
 
 Edge 合成检查只替换模型推理输出，使用固定的分区和关键点。文件选择、HTTP 上传、渲染、工作区写入和人像面板均走实际代码。它不验证 DirectML 质量。CI 对全部 test_*.py 执行发现，独立的 check_* 及真实照片验收留在本机。
@@ -45,9 +45,24 @@ Edge 合成检查只替换模型推理输出，使用固定的分区和关键点
 
 `[Worker]` 检查拼接内核，`[Edge]` 检查浏览器导入，`[Regression]` 运行单元与集成测试。任一阶段失败会中止后续步骤。回归阶段也会拒绝跳过、未执行完或空的测试集。
 
-依赖安装完成后可在精修目录单独复查。第一行仅运行回归，第二行覆盖内核、Edge 与回归。
+依赖安装完成后可在精修目录单独复查。第一行仅运行回归，第二行覆盖内核、Edge、回归和覆盖率统计。
 
 ~~~powershell
 & .\local\env\checks\Scripts\python.exe -I -B -X utf8 tools/run_suite.py
 & .\local\env\checks\Scripts\python.exe -I -B -X utf8 tools/verify.py
 ~~~
+
+## SDK 版本与覆盖率
+
+`tools/check.ps1` 先核对可编辑安装的包版本、源码目录与[运行时版本](src/changzhao/_version.py)。源码注册方式通过 `changzhao.__version__` 查看版本，不依赖开发工具。
+
+已完成开发环境安装时，可直接运行以下命令。前者校验可编辑安装，后者在当前目录下重新发现测试并采集覆盖率。
+
+~~~powershell
+& .\local\env\checks\Scripts\python.exe -I -B tools/check_version.py
+& .\local\env\checks\Scripts\python.exe -I -B -X utf8 tools/coverage_suite.py
+~~~
+
+每次在 local/checks/coverage 下分配新目录。测试通过后，控制台的 [Coverage] 行给出目录和两项比例。打开该目录的 html/index.html 查看逐行结果，coverage.json 用于自动分析。空集、跳过和失败会使检查返回非零，当前轮次不生成成功报告。旧报告保留在各自目录。
+
+统计范围是回归主进程内 src/changzhao 和 src/scripts 的 Python 代码。行覆盖率按已执行语句数除以可执行语句数计算，分支覆盖率按已走过的分支出口数除以分支出口总数计算。HTML 默认总百分比合并了两项。没有分支的文件只报告行数。Edge 页面、独立进程、动态拼接的内核和真实照片验收需单独判断。当前仅记录基线，不设覆盖率门槛。

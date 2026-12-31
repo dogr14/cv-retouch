@@ -16,6 +16,35 @@
 
 Git 保存源码、配置和合成测试。local/projects 保存独立试修任务，local/processed 保存工作台数据，local/models 保存模型，local/checks 保存验收证据。仅在副本中演练恢复。
 
+## 从 SDK 启动工作台
+
+安装后用 `from changzhao import workbench` 访问[工作台入口](src/changzhao/workbench.py)。只导入 `changzhao` 不加载 HTTP 服务。新入口复用启动器的 Desk、Handler、bind_server 和 self_check。以下示例用临时目录和系统分配的回环端口运行一次空工程自检。
+
+~~~python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+from changzhao import workbench
+
+with TemporaryDirectory() as folder, workbench.bind_server(0, True) as server:
+    server.desk = workbench.Desk(Path(folder))
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        print(workbench.self_check(server.server_port))
+    finally:
+        server.shutdown()
+        thread.join()
+~~~
+
+日常审片仍使用 start-review.cmd。打开已有工作区时先传入其目录初始化 Desk，再调用 desk.boot() 加载数据。需要测试恢复或写入时使用独立副本。
+
+## 工作区偏好与风格预设
+
+每个 Desk 为自己的 reviews.sqlite 创建一个 [ReviewStorage](src/scripts/review_storage.py)。存储层按操作打开和关闭连接，写入在独立事务内完成。投票按 id 升序读取，预设按 rowid 倒序读取。原表结构和字段保持不变，工作区初始化仍负责创建 style_presets。
+
+Desk 校验参数、判断重复名称并返回中文错误。撤销追加一条 undo 事件，保留历史。偏好统计仍按原片摘要取最后一次选择。人像试修历史、选区和导出登记有各自的存储逻辑。
+
 ## 兼容性清单
 
 JPEG 缩略图由 [review_preview](src/scripts/review_preview.py) 生成，原 review_web.proxy 入口保留。新代码用 [skin_chroma](src/changzhao/portrait/skin_chroma.py) 调用颜色计划和通道偏移。examples/batch_m665.py 通过旧模块文件读取源代码，pipeline.assemble 也按文件名拼接 chroma_m665、relief_m663、sculpt_m664 和 finish_m666。旧任务保存处理器摘要及配方版本。迁移其余三个内核前，先逐项核对独立示例、源码拼接与旧任务重放，避免改变摘要。

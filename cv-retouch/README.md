@@ -12,7 +12,7 @@
 
 在干净的 Windows 副本中，按[测试指南](TESTING.md)运行 `.\tools\check.ps1`。仅使用工作台可直接按下方步骤安装。
 
-[架构](ARCHITECTURE.md) · [开发约定](CONTRIBUTING.md) · [版本变化](CHANGELOG.md) · [发布与回退](RELEASING.md)
+[架构与工作台 SDK 示例](ARCHITECTURE.md) · [开发约定](CONTRIBUTING.md) · [版本变化](CHANGELOG.md) · [发布与回退](RELEASING.md)
 
 本文和历史文档中指向 local/ 的截图、日志及对照页仅在生成它们的本机可用，首次安装无需这些材料。
 
