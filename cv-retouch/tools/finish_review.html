@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>镜序 · 综合光影对照</title>
+<style>
+body{background:#191b1f;color:#f2f2ef;margin:0 auto;padding:32px 4vw;max-width:1220px;font:15px/1.65 "Segoe UI",sans-serif}
+small,a{color:#9ad7c8}h1{margin:4px 0;font-size:30px}h2{margin:0}p{color:#bec4cc;margin:4px 0 18px}
+nav{position:sticky;top:0;background:#191b1f;padding:14px 0;border-bottom:1px solid #44484f;z-index:1}
+button{cursor:pointer;border:1px solid #565d63;background:#22272c;color:inherit;padding:8px 16px;border-radius:6px;margin:2px}
+button[aria-pressed=true]{background:#b2e2d7;color:#102822}section{padding:28px 0}div{display:flex;gap:16px;overflow:auto}
+figure{flex:1 0 auto;margin:0;background:#101114;text-align:center}figcaption{padding:12px}canvas{display:block;margin:0 auto}
+</style>
+<small>镜序　/　M7.0 试验　/　仅本机</small>
+<h1>综合光影对照</h1>
+<p>两张候选沿用同一人物和保护区，仅改变综合光影强度。先看整图，再检查眼周、面颊高光和妆色。此页不保存偏好。</p>
+<nav><button data-mode="fit" aria-pressed="true">整图</button>
+<button data-mode="face" aria-pressed="false">面部 100%</button>
+<button data-mode="zoom" aria-pressed="false">面部 200%</button></nav>
+<!--pairs-->
+<script>
+let mode="fit";
+function draw(){
+  for(const section of document.querySelectorAll("section")){
+    const turn=Number(section.dataset.turn), odd=Math.abs(turn)%2;
+    for(const image of section.querySelectorAll("img")){
+      if(!image.naturalWidth) continue;
+      const [x,y,r,b]=mode==="fit"?[0,0,image.naturalWidth,image.naturalHeight]:JSON.parse(section.dataset.roi);
+      const w=r-x,h=b-y,dw=odd?h:w,dh=odd?w:h;
+      const scale=mode==="fit"?Math.min(1,Math.max(220,(section.clientWidth-20)/2)/dw,window.innerHeight*.74/dh):mode==="face"?1:2;
+      const canvas=image.previousElementSibling;
+      canvas.width=Math.round(dw*scale);
+      canvas.height=Math.round(dh*scale);
+      const ctx=canvas.getContext("2d");
+      ctx.translate(canvas.width/2,canvas.height/2);
+      ctx.rotate(-turn*Math.PI/2);
+      ctx.imageSmoothingEnabled=scale<1;
+      ctx.drawImage(image,x,y,w,h,-w*scale/2,-h*scale/2,w*scale,h*scale);
+    }
+  }
+}
+for(const button of document.querySelectorAll("button")){
+  button.onclick=()=>{
+    mode=button.dataset.mode;
+    for(const el of document.querySelectorAll("button")) el.setAttribute("aria-pressed",String(el===button));
+    draw();
+  };
+}
+for(const img of document.querySelectorAll("img")){
+  img.onload=draw;
+  img.onerror=()=>{img.parentElement.querySelector("figcaption").append(" · 请检查本机试修文件");};
+}
+window.addEventListener("resize",draw);
+draw();
+</script></html>
