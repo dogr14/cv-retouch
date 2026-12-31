@@ -1,6 +1,5 @@
 import json
 import sqlite3
-import sys
 import tempfile
 import time
 import unittest
@@ -12,7 +11,7 @@ from uuid import uuid4
 
 import zstandard
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import agent_links as links
 
 

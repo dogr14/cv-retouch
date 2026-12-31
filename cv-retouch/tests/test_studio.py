@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 from retouch import DEFAULT, metadata, np, cv2
 from PIL import Image
 from inference_cache import InferenceCache

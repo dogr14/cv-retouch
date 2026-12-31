@@ -1,7 +1,6 @@
 """Directional geometry, plan templates and protected-pixel regressions."""
 import json
 from pathlib import Path
-import sys
 import unittest
 from unittest.mock import Mock
 
@@ -9,7 +8,7 @@ import cv2
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import beauty_warp as bw
 import agent_notebook as nb
 import color_metrics

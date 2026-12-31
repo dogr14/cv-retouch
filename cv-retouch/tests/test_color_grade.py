@@ -1,13 +1,12 @@
 """Color/2 tool invariants on synthetic sRGB samples and native crops."""
 from pathlib import Path
 import json
-import sys
 import unittest
 
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import color_grade as grade
 import color_ops as ops
 import color_metrics as metrics

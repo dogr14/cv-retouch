@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import retouch_core as core
 from retouch import DEFAULT, SRGB, load, metadata
 from retouch_core import cv2, np, process, validate

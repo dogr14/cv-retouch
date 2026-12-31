@@ -1,7 +1,6 @@
 """Synthetic, model-free deterministic tests for face_slim/1."""
 from copy import deepcopy
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -9,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import agent_timeline
 import face_guard as guard
 import face_slim as slim

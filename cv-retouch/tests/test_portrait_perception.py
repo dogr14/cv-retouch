@@ -2,8 +2,6 @@
 import base64
 from io import BytesIO
 import json
-from pathlib import Path
-import sys
 import unittest
 from unittest.mock import patch
 
@@ -11,7 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import portrait_perception as pp
 import test_agent_color as project
 

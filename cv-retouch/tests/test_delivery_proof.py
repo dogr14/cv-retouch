@@ -3,7 +3,6 @@ import base64
 from io import BytesIO
 import json
 from pathlib import Path
-import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -12,7 +11,7 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import delivery_proof as proof
 import export_image as export
 import local_agent

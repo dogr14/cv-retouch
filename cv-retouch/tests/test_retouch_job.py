@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import retouch_job as jobs
 import studio
 import style_m14

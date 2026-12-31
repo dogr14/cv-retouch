@@ -2,12 +2,10 @@
 import base64
 import copy
 import json
-from pathlib import Path
-import sys
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import retouch_core as core
 from retouch_core import np, process, validate
 from retouch import DEFAULT

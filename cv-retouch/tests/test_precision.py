@@ -1,7 +1,6 @@
 """M4.4 tests. Compare samples, not just file headers or display previews."""
 import json
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -10,7 +9,7 @@ import imagecodecs
 import numpy as np
 from PIL import Image, PngImagePlugin
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src/scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import source_io as src
 import precision_io as precision
 import export_image as export

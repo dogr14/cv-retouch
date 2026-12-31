@@ -1,12 +1,10 @@
 """Native-mask grading and legacy parity. No desk or user data needed."""
 from pathlib import Path
 import json
-import sys
 import unittest
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import changzhao as cz
 import color_ops
 import retouch_core

@@ -1,12 +1,11 @@
 """Deterministic tests for automatic and interactive draft masks, with no device required."""
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import Mock, patch
 from types import SimpleNamespace
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import smart_regions as sr
 from smart_regions import np
 import review_web as web

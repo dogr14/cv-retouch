@@ -1,11 +1,9 @@
 """Regression tests for the bounded DirectML session cache."""
 from collections import OrderedDict
-from pathlib import Path
-import sys
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import segment_gpu as gpu
 
 

@@ -1,13 +1,12 @@
 """Frozen evidence tests, no GPU model required."""
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import face_replay
 import face_slim
 import jaw_mesh

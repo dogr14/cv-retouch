@@ -3,7 +3,6 @@ from contextlib import closing
 import hashlib
 import sqlite3
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import TestCase
@@ -11,7 +10,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import local_agent
 import portrait_pipeline
 import preview_cache

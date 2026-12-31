@@ -1,12 +1,11 @@
 """Disposable, generated inputs. No camera files or models required."""
 import io
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src/scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 from PIL import Image,TiffImagePlugin
 import numpy as np
 import source_io as source

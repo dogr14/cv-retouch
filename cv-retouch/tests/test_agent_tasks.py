@@ -1,13 +1,12 @@
 """Local command, draft, transport and pixel-boundary regression tests."""
 from pathlib import Path
-import sys
 import tempfile
 import threading
 import time
 import unittest
 from unittest.mock import Mock
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 from agent_commands import next_values
 import agent_tasks
 import local_agent

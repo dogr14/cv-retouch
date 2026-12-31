@@ -2,14 +2,13 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-import sys
 from unittest import TestCase
 from unittest.mock import patch
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import style_m11 as cli
 from region_grade import (adjust, angle_delta, features, make_goal, masks, measure, np,
                           optimize, render, samples, validate_params, ZERO)

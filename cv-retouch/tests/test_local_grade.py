@@ -1,10 +1,9 @@
 import base64
-import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import review_web as web
 import local_grade as grade
 import numpy as np

@@ -1,10 +1,8 @@
 """Fine parsing tests. No GPU or original photos required."""
-import sys
-from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import portrait_masks as pm
 from portrait_masks import np
 from review_segmentation import measure

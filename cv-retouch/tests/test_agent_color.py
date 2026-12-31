@@ -2,14 +2,13 @@
 import base64
 from copy import deepcopy
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock
 
 import numpy as np
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import color_agent
 import color_ops as ops
 import local_grade

@@ -9,7 +9,7 @@ import unittest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 from style_core import (analyze, candidates, fit, make_profile, paired_check,
                         render, sampled, validate_style, np, safe_clip)
 from studio import read

@@ -1,6 +1,5 @@
 """CPU-only regression tests for M1.4."""
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import TestCase
@@ -8,7 +7,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"/"scripts"))
+import changzhao  # noqa: F401 - Initialize legacy script imports.
 import style_m14 as cli
 from pearl_detail import (DEFAULT, ZERO, build, mix, np, paired, validate, search)
 from pearl_core import local_maps, FACE, BODY
