@@ -18,7 +18,7 @@ try {
     Invoke-Checked "Editable SDK" $py @("-m", "pip", "install", "--no-build-isolation", "--no-deps", "-e", ".[dev]")
     Invoke-Checked "Dependency consistency" $py @("-m", "pip", "check")
     Invoke-Checked "Browser dependencies" "npm.cmd" @("ci", "--ignore-scripts", "--no-audit", "--no-fund")
-    Invoke-Checked "SDK import" $py @("-I", "-B", "-c", "import changzhao as cz; print(cz.tools())")
+    Invoke-Checked "SDK version" $py @("-I", "-B", "tools/check_version.py")
     Invoke-Checked "Static analysis" $py @("-m", "ruff", "check", "src", "tools", "tests")
     Invoke-Checked "Verification" $py @("-I", "-B", "-X", "utf8", "tools/verify.py")
 } finally {

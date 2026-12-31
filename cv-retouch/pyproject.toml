@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "changzhao"
-version = "6.9.0.dev0"
 description = "Local portrait retouching SDK for the CV Retouch source checkout"
 requires-python = ">=3.12,<3.13"
-dynamic = ["dependencies"]
+dynamic = ["version", "dependencies"]
 
 [tool.setuptools.dynamic]
+version = {attr = "changzhao._version.__version__"}
 dependencies = {file = ["requirements.txt"]}
 
 [project.optional-dependencies]

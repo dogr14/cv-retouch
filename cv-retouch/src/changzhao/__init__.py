@@ -3,6 +3,8 @@ from pathlib import Path
 import inspect
 import sys
 
+from ._version import __version__ as __version__
+
 # Legacy kernels import siblings by their unqualified names.
 _scripts = str(Path(__file__).resolve().parents[1] / "scripts")
 if _scripts not in sys.path:
