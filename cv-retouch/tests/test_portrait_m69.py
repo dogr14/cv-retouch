@@ -229,6 +229,30 @@ class WorkbenchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.api.export([target,target])
 
+    def test_registration_rollback_keeps_prior_delivery_and_allows_retry(self):
+        self.add(approved=0)
+        target = dict(id=self.key, version=0, revision=0)
+        exports = self.d.store / "exports"
+        with patch.object(app.renderer, "verify_candidate", return_value=self.png):
+            first = self.api.export_one(target)["run"]
+            previous = {p.name: digest(p) for p in (exports / first).iterdir()}
+            with closing(sqlite3.connect(self.d.db)) as con, con:
+                con.execute("""CREATE TRIGGER fail_registration AFTER INSERT ON portrait_deliveries
+                               BEGIN SELECT RAISE(ABORT, 'delivery interrupted'); END""")
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "delivery interrupted"):
+                self.api.export_one(target)
+            self.assertEqual([p.name for p in exports.iterdir()], [first])
+            self.assertEqual({p.name: digest(p) for p in (exports / first).iterdir()}, previous)
+            with closing(sqlite3.connect(self.d.db)) as con, con:
+                for table in ("project_exports", "portrait_deliveries"):
+                    self.assertEqual(con.execute(f"SELECT run FROM {table}").fetchall(), [(first,)])
+                con.execute("DROP TRIGGER fail_registration")
+            self.assertEqual(self.act("state")["approved"], 0)
+            second = self.api.export_one(target)["run"]
+            self.assertNotEqual(first, second)
+            self.assertEqual(digest(exports / second / "retouched.png"), digest(self.png))
+            self.assertEqual(self.act("state")["history"][0]["exports"], 2)
+
     def test_no_substitution_if_evidence_changed(self):
         self.add(approved=0)
         self.png.write_bytes(b'changed')
