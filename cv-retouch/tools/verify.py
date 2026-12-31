@@ -1,4 +1,5 @@
 """Check the assembled worker, browser and full suite in that order."""
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -7,25 +8,15 @@ from pathlib import Path
 
 from unittest.mock import patch
 
-import numpy as np
 import changzhao
 from PIL import Image
 
 from changzhao import workbench as web
 import style_m13
-import portrait_masks
-from pearl_core import BODY, FACE
 
-
-def synthetic_inference(image, gpu, *, fine=True):
-    """Match the geometry in test_pearl_m13 without requiring model weights."""
-    ids = np.full((1024, 1024), BODY, np.uint8)
-    ids[:520] = FACE
-    ids[:, 900:] = 4
-    points = np.tile([.5, .4], (68, 1))
-    points[[0, 16, 36, 39, 42, 45]] = [[.2, .4], [.8, .4], [.3, .35], [.42, .35], [.58, .35], [.7, .35]]
-    maps = style_m13.local_maps(ids, np.full_like(ids, 255), points, "detail")
-    return maps, points.tolist(), "detail", {"segmentation": portrait_masks.VERSION}
+# The isolated interpreter deliberately omits tests/ from its search path.
+fixture = Path(__file__).resolve().parents[1] / "tests" / "synthetic_portrait.py"
+synthetic_inference = runpy.run_path(str(fixture))["synthetic_inference"]
 
 
 @patch.object(style_m13, "infer", synthetic_inference)
