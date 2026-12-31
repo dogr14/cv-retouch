@@ -10,6 +10,8 @@
 
 ## 工程治理
 
+[第四轮英文任务书](engineering_hardening_4.md) · 工作台异常恢复、DirectML 实测与 M7.0 对照试验。
+
 [第三轮英文任务书](engineering_hardening_3.md) · 工作台存储、SDK 入口、覆盖率与版本管理。
 
 [第二轮英文任务书](engineering_hardening_2.md) · 工作台 HTTP 分层、导入兼容与检查顺序。
