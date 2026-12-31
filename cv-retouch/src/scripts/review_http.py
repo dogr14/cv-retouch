@@ -71,12 +71,30 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 self.path=match[2]
                 return self.server.open_project(match[1])
-            except (OSError,ValueError,KeyError,RuntimeError,sqlite3.Error):
+            except sqlite3.Error as exc:
+                self.database_error(exc)
+                return None
+            except (OSError,ValueError,KeyError,RuntimeError):
                 pass
         self.reply(dict(error="工程不存在或暂不可用"),404)
         return None
 
+    def database_error(self, exc):
+        # Extended SQLite result codes keep the primary code in the low byte.
+        code = getattr(exc, "sqlite_errorcode", 0) & 0xff
+        if code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            return self.reply(dict(error="工程数据库正忙，请稍后刷新并核对当前状态"), 503)
+        return self.reply(dict(error="工程数据库操作失败，请保留工程并检查记录"), 500)
+
     def do_GET(self):
+        try:
+            self.read_resource()
+        except sqlite3.Error as exc:
+            self.database_error(exc)
+        except json.JSONDecodeError:
+            self.reply(dict(error="工程记录无法解析，请保留原文件并检查备份"), 500)
+
+    def read_resource(self):
         if not self.allowed():
             return self.reply({},403)
         desk=self.route_desk()
@@ -356,8 +374,10 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({},404)
         except ConnectionError:
             return  # Browser closed while a preview was being rendered.
-        except (OSError,sqlite3.Error):
-            self.reply(dict(error="本地文件或数据库暂不可用"),400)
+        except sqlite3.Error as exc:
+            self.database_error(exc)
+        except OSError:
+            self.reply(dict(error="本地文件暂不可用"),400)
         except (ValueError,KeyError,TypeError,RuntimeError) as exc:
             msg=str(exc)
             if re.search(r"[a-zA-Z]:[\\/]|\\\\|/(?:home|mnt|tmp)/",msg):

@@ -4,6 +4,7 @@ from contextlib import closing
 from io import BytesIO
 from http.client import HTTPConnection
 import json
+import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -112,3 +113,66 @@ class TransportTests(unittest.TestCase):
         result = self.request(f"{prefix}/api/selections/{key}/{rev}")
         self.assertEqual((result["weights"], result["mask"]), (valid["weights"], mask))
         self.assertIn("error", self.request(f"{prefix}/api/selections/{key}/" + "f"*64, 400))
+
+    def test_locked_workspace_returns_json_then_recovers(self):
+        desk = self.server.projects[self.key]
+        desk.reviews.add_preset("first", "初始预设", {"blush": 5}, "2026-01-01")
+        key = "b" * 24
+        desk.items[key] = dict(id=key, detail=True)
+        preset = dict(id=key, name="重试", params=dict.fromkeys(review_web.LABELS, 30))
+        prefix = f"/p/{self.key}/api/"
+        before = self.request(prefix + "presets")
+        connect = sqlite3.connect
+
+        def quick_timeout(database, *args, **kwargs):
+            kwargs["timeout"] = .05
+            return connect(database, *args, **kwargs)
+
+        with closing(connect(desk.db)) as writer, patch.object(sqlite3, "connect", quick_timeout):
+            writer.execute("BEGIN EXCLUSIVE")
+            for route in ("state", "presets"):
+                result = self.request(prefix + route, 503)
+                self.assertEqual(set(result), {"error"})
+                self.assertNotIn(str(desk.store), result["error"])
+                self.assertNotIn("sqlite", result["error"].lower())
+            self.assertIn("error", self.post("presets", preset, 503))
+            self.assertEqual(self.request("/api/presets"), [])
+            writer.rollback()
+        self.assertEqual(self.request(prefix + "presets"), before)
+        self.assertEqual(self.request(prefix + "state")["project"]["id"], self.key)
+        self.assertEqual(self.post("presets", preset)["name"], "重试")
+        self.assertIn("预设名已存在", self.post("presets", preset, 400)["error"])
+        self.assertEqual(len(self.request(prefix + "presets")), 2)
+
+    def test_busy_project_index_is_distinct_from_missing_project(self):
+        with patch.object(self.server, "open_project", side_effect=sqlite3.OperationalError("private")):
+            message = self.request("/p/" + "a"*32 + "/api/state", 500)
+            self.assertNotIn("private", message["error"])
+        self.request("/p/" + "a"*32 + "/api/state", 404)
+
+    def test_unreadable_history_is_not_returned_as_empty(self):
+        desk = self.server.projects[self.key]
+        with closing(sqlite3.connect(desk.db)) as con, con:
+            con.execute("INSERT INTO events(payload) VALUES(?)", ("{invalid",))
+        result = self.request(f"/p/{self.key}/api/state", 500)
+        self.assertEqual(set(result), {"error"})
+        with closing(sqlite3.connect(desk.db)) as con:
+            self.assertEqual(con.execute("SELECT payload FROM events").fetchall(), [("{invalid",)])
+
+    def test_failed_vote_preserves_earlier_event_before_retry(self):
+        desk = self.server.projects[self.key]
+        key = "c" * 24
+        desk.items[key] = dict(id=key, name="sample", sha256="c"*64, detail=True)
+        vote = dict(id=key, choice="A", A=dict.fromkeys(review_web.AXES, 10),
+                    B=dict.fromkeys(review_web.AXES, 70))
+        before = self.post("vote", vote)["events"]
+        with closing(sqlite3.connect(desk.db)) as con, con:
+            con.execute("""CREATE TRIGGER fail_vote AFTER INSERT ON events
+                           BEGIN SELECT RAISE(ABORT, 'temporary failure'); END""")
+        self.assertIn("error", self.post("vote", dict(vote, choice="B"), 500))
+        self.assertEqual(desk.reviews.events(), before)
+        with closing(sqlite3.connect(desk.db)) as con, con:
+            con.execute("DROP TRIGGER fail_vote")
+        state = self.post("vote", dict(vote, choice="B"))
+        self.assertEqual([event["choice"] for event in state["events"]], ["A", "B"])
+        self.assertEqual(state["preference"]["samples"], 1)
