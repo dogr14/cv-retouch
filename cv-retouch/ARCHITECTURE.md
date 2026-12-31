@@ -52,3 +52,9 @@ JPEG 缩略图由 [review_preview](src/scripts/review_preview.py) 生成，原 r
 `review_web.Handler` 与 `review_http.Handler` 指向同一个类。修改请求行为时在 [HTTP 测试](tests/test_review_transport.py)中覆盖默认和指定工作区。处理器通过服务器实例取得 Desk，避免反向导入工作台。
 
 眼下与法令纹减淡通过 [facial_relief](src/changzhao/portrait/facial_relief.py) 调用。保留 relief_m663.py 的文件名与内容，供历史批处理和受限工作进程拼接使用。
+
+## 数据库异常与交付恢复
+
+工作台读取状态、预设和打开工作区时，未被具体路由处理的 SQLite 忙碌或锁定错误返回 HTTP 503。稍后刷新确认当前状态，再决定是否重试。其他未处理的数据库错误及读取时无法解析的 JSON 记录返回 500 和简短提示。接口不回传本机路径，也不会将失败读取伪装成空记录。参数错误和预设重名仍返回 400。
+
+保留故障工程，先检查副本与备份。此流程不修改损坏记录。交付登记由 Desk.finish_export 完成，数据库提交失败时将已移动的文件夹放回暂存区。回归测试覆盖进程内登记异常和再次交付，未模拟断电或文件系统不可写。

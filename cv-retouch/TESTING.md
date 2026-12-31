@@ -66,3 +66,20 @@ Edge 合成检查只替换模型推理输出，使用固定的分区和关键点
 每次在 local/checks/coverage 下分配新目录。测试通过后，控制台的 [Coverage] 行给出目录和两项比例。打开该目录的 html/index.html 查看逐行结果，coverage.json 用于自动分析。空集、跳过和失败会使检查返回非零，当前轮次不生成成功报告。旧报告保留在各自目录。
 
 统计范围是回归主进程内 src/changzhao 和 src/scripts 的 Python 代码。行覆盖率按已执行语句数除以可执行语句数计算，分支覆盖率按已走过的分支出口数除以分支出口总数计算。HTML 默认总百分比合并了两项。没有分支的文件只报告行数。Edge 页面、独立进程、动态拼接的内核和真实照片验收需单独判断。当前仅记录基线，不设覆盖率门槛。
+
+## 第四轮 · 工作区异常与硬件复核
+
+回归检查使用临时工程。浏览器与 HTTP 用例共用 [合成推理结果](tests/synthetic_portrait.py)，从 PNG 上传开始经过实际渲染和持久化。故障测试只锁定测试库或在其中安装临时触发器，不可对个人工作区执行故障注入。
+
+- 日常排查先运行 `test_review_transport.py`、`test_portrait_m69.py` 和 `test_gpu_sessions.py`。下例中的文件名可替换。
+- 仅在已有模型与 DirectML 的本机运行[硬件检查](tools/check_directml.py)。传入能唯一匹配一块硬件的名称。每次用新进程启动，首次执行读取 GPU 节点证据，第二次核对会话复用、坐标、置信度与分割概率。模型校验失败、缺少 DirectML 或设备不明确均应停止。
+- [综合光影对照](tools/compare_finish.py) 需要可重放的 M6.8 工程及其原片。只适用于综合光影为加强、未人工确认局部操作、未启用颈部检查的候选。每行新建两份试修，最后生成独立对照工程。页面引用本机 PNG，保留试修目录才能继续查看。全部材料留在本机。
+
+~~~powershell
+$py = '.\local\env\.venv\Scripts\python.exe'
+& $py -I -B -X utf8 -m unittest discover -s tests -p test_review_transport.py
+& $py -I -B -X utf8 tools/check_directml.py --gpu "RTX 2060"
+& $py -I -B -X utf8 tools/compare_finish.py local/projects/20261230-M68-adaptive --rows 25 35
+~~~
+
+硬件检查使用固定合成图，只验证推理路径和重复性。受限进程的重放另以历史报告、保护证据和候选像素校验。上述两项实测不进入回归主进程的覆盖率。
