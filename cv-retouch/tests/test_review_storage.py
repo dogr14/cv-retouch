@@ -1,5 +1,8 @@
 """Persistence contracts at the existing Desk boundary."""
+from contextlib import closing
+import json
 from pathlib import Path
+import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -37,3 +40,26 @@ class ReviewStorageTests(unittest.TestCase):
         self.assertEqual([row["name"] for row in restored], ["暖光", "Studio"])
         self.assertEqual(restored[1]["params"], params)
         self.assertEqual(self.other.presets(), [])
+
+    def test_read_existing_workspace_without_rewriting_rows(self):
+        # Create legacy records directly, independent of the new storage writer.
+        folder = self.root / "existing"
+        folder.mkdir()
+        database = folder / "reviews.sqlite"
+        params = dict.fromkeys(web.LABELS, 40)
+        event = dict(id=self.key, sha256="a"*64, A=params, B=params, choice="undo")
+        payload = json.dumps(event, indent=2)
+        with closing(sqlite3.connect(database)) as con, con:
+            con.execute("CREATE TABLE events(id INTEGER PRIMARY KEY, payload TEXT NOT NULL)")
+            con.execute("""CREATE TABLE style_presets(
+                id TEXT PRIMARY KEY, name TEXT NOT NULL, folded TEXT UNIQUE NOT NULL,
+                params TEXT NOT NULL, created TEXT NOT NULL)""")
+            con.execute("INSERT INTO events VALUES(7, ?)", (payload,))
+            con.execute("INSERT INTO style_presets VALUES(?,?,?,?,?)",
+                        ("old", "旧预设", "旧预设", json.dumps(params), "2026-12-01"))
+        desk = web.Desk(folder)
+        self.assertEqual(desk.state()["events"], [event])
+        self.assertEqual(desk.presets(), [dict(id="old", name="旧预设", params=params,
+                                                created="2026-12-01")])
+        with closing(sqlite3.connect(database)) as con:
+            self.assertEqual(con.execute("SELECT * FROM events").fetchall(), [(7, payload)])

@@ -7,9 +7,9 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 import unittest
 
-import changzhao  # noqa: F401 - Register the installed SDK's legacy script imports.
+from changzhao import workbench as web
 import review_http
-import review_web as web
+import review_web
 
 
 class TransportTests(unittest.TestCase):
@@ -22,6 +22,8 @@ class TransportTests(unittest.TestCase):
         self.addCleanup(self.server.server_close)
         self.assertIs(self.server.RequestHandlerClass, review_http.Handler)
         self.assertIs(web.Handler, review_http.Handler)
+        self.assertIs(web.Handler, review_web.Handler)
+        self.assertIs(web.Desk, review_web.Desk)
         self.server.desk = web.Desk(root / "first")
         self.server.projects[self.key] = web.Desk(root / "second", project=self.key, name="第二工程")
         thread = Thread(target=self.server.serve_forever, args=(.05,), daemon=True)
