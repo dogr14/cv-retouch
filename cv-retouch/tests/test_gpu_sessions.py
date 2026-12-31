@@ -25,3 +25,20 @@ class SessionTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 gpu.run_gpu(b"model",{"fail":True},"RTX",{},reuse=True)
             self.assertFalse(cache)
+
+    def test_missing_directml_refuses_cpu_fallback(self):
+        with patch("onnxruntime.get_available_providers", return_value=["CPUExecutionProvider"]), \
+             patch("onnxruntime.InferenceSession") as create, patch.object(gpu, "adapters") as devices:
+            with self.assertRaisesRegex(ValueError, "DirectML unavailable"):
+                gpu.run_gpu(b"model", {}, "RTX", {})
+            devices.assert_not_called()
+            create.assert_not_called()
+
+    def test_requires_one_hardware_adapter(self):
+        devices = ["RTX A", "RTX B", "Microsoft Basic Render Driver"]
+        with patch("onnxruntime.get_available_providers", return_value=["DmlExecutionProvider"]), \
+             patch("onnxruntime.InferenceSession") as create, patch.object(gpu, "adapters", return_value=devices):
+            for name in ("", "RTX", "Microsoft Basic", "missing"):
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Select one hardware GPU"):
+                    gpu.run_gpu(b"model", {}, name, {})
+            create.assert_not_called()
